@@ -33,6 +33,19 @@ Reward: any regression fails → 0; else share of feature tests passing.
 6. **Mutation check**: break the solution on purpose and confirm the tests catch it.
 7. **Package**: write the Harbor folders, f2p/p2p JSON and a validation report.
 
+### Environment finding (showcase in the tech doc and deck)
+- **What's broken upstream:**
+  - At v4.6.7, zod's declared package manager is `nub@0.8.3`, which was compromised in a supply-chain attack in Sept 2026.
+  - It has no pnpm workspace file.
+  - Its lockfile fails `--frozen-lockfile`.
+- **Our fix:** a reproducible build with **pnpm only**:
+  - the workspace file is written and git-excluded
+  - the lockfile is restored after install
+  - `git status` is clean
+- **Result:** 8323/8323 tests green.
+- **Kept out of p2p:** tests that only exercise the toolchain (resolution/attw, docs).
+- **Test ID:** `<project>::<file>::<fullName>`. Each feature must pass in both the `zod` and `compile-mode` projects.
+
 ## Owners
 
 | Area | Owner |
