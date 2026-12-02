@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final/mutant-leading-zeros",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/mutant-task"
+        }
+    ]
+}

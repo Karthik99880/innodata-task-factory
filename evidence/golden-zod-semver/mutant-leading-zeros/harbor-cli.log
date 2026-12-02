@@ -1,0 +1,22 @@
+  1/1 Mean: 0.800 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:05 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.800 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.8    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 5s
+Results written to 
+runs/harbor-final/mutant-leading-zeros/2026-12-02__16-12-57/result.json
+Inspect results by running `harbor view runs/harbor-final/mutant-leading-zeros`
+Share results by running `harbor upload 
+runs/harbor-final/mutant-leading-zeros/2026-12-02__16-12-57`
+

@@ -1,0 +1,48 @@
+{
+  "reward": 0.8,
+  "fail_to_pass": {
+    "total": 30,
+    "passed": 24,
+    "failed": [
+      "compile-mode::packages/zod/src/v4/classic/tests/semver.test.ts::z.semver rejects invalid SemVer strings",
+      "compile-mode::packages/zod/src/v4/classic/tests/semver.test.ts::z.semver rejects leading zeros in numeric identifiers",
+      "compile-mode::packages/zod/src/v4/mini/tests/semver.test.ts::z.semver (mini) rejects invalid versions",
+      "zod::packages/zod/src/v4/classic/tests/semver.test.ts::z.semver rejects invalid SemVer strings",
+      "zod::packages/zod/src/v4/classic/tests/semver.test.ts::z.semver rejects leading zeros in numeric identifiers",
+      "zod::packages/zod/src/v4/mini/tests/semver.test.ts::z.semver (mini) rejects invalid versions"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 5631,
+    "failed_count": 0,
+    "failed": []
+  },
+  "tests_reported": 8364,
+  "failed_modules": [
+    {
+      "project": "compile-mode",
+      "file": "packages/zod/src/v4/classic/tests/semver.test.ts",
+      "state": "failed",
+      "errors": []
+    },
+    {
+      "project": "compile-mode",
+      "file": "packages/zod/src/v4/mini/tests/semver.test.ts",
+      "state": "failed",
+      "errors": []
+    },
+    {
+      "project": "zod",
+      "file": "packages/zod/src/v4/classic/tests/semver.test.ts",
+      "state": "failed",
+      "errors": []
+    },
+    {
+      "project": "zod",
+      "file": "packages/zod/src/v4/mini/tests/semver.test.ts",
+      "state": "failed",
+      "errors": []
+    }
+  ],
+  "unhandled_errors": []
+}

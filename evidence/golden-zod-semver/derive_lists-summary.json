@@ -1,0 +1,16 @@
+{
+  "f2p": 30,
+  "p2p": 5631,
+  "pre_ids": 5661,
+  "post_ids": 5661,
+  "regressions": 0,
+  "feature_failing_after_patch": 0,
+  "feature_passing_before_patch": 0,
+  "base_failures": 0,
+  "problems": {
+    "regressions": [],
+    "feature_failing_after_patch": [],
+    "feature_passing_before_patch": [],
+    "base_failures": []
+  }
+}

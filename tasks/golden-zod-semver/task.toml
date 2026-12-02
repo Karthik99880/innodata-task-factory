@@ -1,0 +1,41 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "vydhyo/zod-semver-format"
+version = "1.0.0"
+description = "Add a z.semver() string format (SemVer 2.0.0) to zod classic and zod/mini."
+authors = []
+keywords = ["zod", "typescript", "feature", "string-format", "golden"]
+
+[metadata]
+repo = "colinhacks/zod"
+repo_url = "https://github.com/colinhacks/zod"
+base_commit = "b500a2ee95134f81d74da7911d7378dd2853d042"
+base_version = "4.6.7"
+license = "MIT"
+language = "typescript"
+test_runner = "vitest"
+task_type = "feature"
+origin = "golden/manual"
+difficulty = "easy"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

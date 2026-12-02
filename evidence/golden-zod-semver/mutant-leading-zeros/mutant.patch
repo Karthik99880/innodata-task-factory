@@ -1,0 +1,57 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..c19ccbe 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1093,6 +1093,10 @@ export function currencyCode(_params?: string | core.$ZodStringFormatParams): Zo
+   return core._stringFormat(ZodCustomStringFormat, "currency_code", regexes.currencyCode, _params) as any;
+ }
+ 
++export function semver(_params?: string | core.$ZodStringFormatParams): ZodCustomStringFormat<"semver"> {
++  return core._stringFormat(ZodCustomStringFormat, "semver", regexes.semver, _params) as any;
++}
++
+ export function hash<Alg extends util.HashAlgorithm, Enc extends util.HashEncoding = "hex">(
+   alg: Alg,
+   params?: {
+diff --git a/packages/zod/src/v4/core/regexes.ts b/packages/zod/src/v4/core/regexes.ts
+index 3c96318..70b521f 100644
+--- a/packages/zod/src/v4/core/regexes.ts
++++ b/packages/zod/src/v4/core/regexes.ts
+@@ -102,6 +102,10 @@ export const creditCard: RegExp = /^\d(?:[ -]?\d){11,18}$/;
+ export const currencyCode: RegExp =
+   /^(?:AED|AFN|ALL|AMD|AOA|ARS|AUD|AWG|AZN|BAM|BBD|BDT|BHD|BIF|BMD|BND|BOB|BOV|BRL|BSD|BTN|BWP|BYN|BZD|CAD|CDF|CHE|CHF|CHW|CLF|CLP|CNY|COP|COU|CRC|CUP|CVE|CZK|DJF|DKK|DOP|DZD|EGP|ERN|ETB|EUR|FJD|FKP|GBP|GEL|GHS|GIP|GMD|GNF|GTQ|GYD|HKD|HNL|HTG|HUF|IDR|ILS|INR|IQD|IRR|ISK|JMD|JOD|JPY|KES|KGS|KHR|KMF|KPW|KRW|KWD|KYD|KZT|LAK|LBP|LKR|LRD|LSL|LYD|MAD|MDL|MGA|MKD|MMK|MNT|MOP|MRU|MUR|MVR|MWK|MXN|MXV|MYR|MZN|NAD|NGN|NIO|NOK|NPR|NZD|OMR|PAB|PEN|PGK|PHP|PKR|PLN|PYG|QAR|RON|RSD|RUB|RWF|SAR|SBD|SCR|SDG|SEK|SGD|SHP|SLE|SOS|SRD|SSP|STN|SVC|SYP|SZL|THB|TJS|TMT|TND|TOP|TRY|TTD|TWD|TZS|UAH|UGX|USD|USN|UYI|UYU|UYW|UZS|VED|VES|VND|VUV|WST|XAD|XAF|XAG|XAU|XBA|XBB|XBC|XBD|XCD|XCG|XDR|XOF|XPD|XPF|XPT|XSU|XTS|XUA|XXX|YER|ZAR|ZMW|ZWG)$/;
+ 
++// Semantic Versioning 2.0.0 (https://semver.org): MAJOR.MINOR.PATCH with optional -prerelease and +build metadata. Numeric identifiers carry no leading zeros; no leading "v".
++export const semver: RegExp =
++  /^\d+\.\d+\.\d+(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/;
++
+ // iban electronic format: 2-letter country, check digits 02-98 (the only values `98 - remainder` can produce), 11-30 bban characters
+ export const iban: RegExp = /^[A-Z]{2}(?!00|01|99)\d{2}[A-Z0-9]{11,30}$/;
+ 
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 2991ecb..9794a3e 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -5223,4 +5223,5 @@ export type $ZodStringFormatTypes =
+   | $ZodCustomStringFormat<"hex">
+   | $ZodCustomStringFormat<util.HashFormat>
+   | $ZodCustomStringFormat<"hostname">
+-  | $ZodCustomStringFormat<"currency_code">;
++  | $ZodCustomStringFormat<"currency_code">
++  | $ZodCustomStringFormat<"semver">;
+diff --git a/packages/zod/src/v4/mini/schemas.ts b/packages/zod/src/v4/mini/schemas.ts
+index 00ce2bc..3728b56 100644
+--- a/packages/zod/src/v4/mini/schemas.ts
++++ b/packages/zod/src/v4/mini/schemas.ts
+@@ -579,6 +579,11 @@ export function currencyCode(
+   return core._stringFormat(ZodMiniCustomStringFormat, "currency_code", regexes.currencyCode, _params) as any;
+ }
+ 
++// @__NO_SIDE_EFFECTS__
++export function semver(_params?: string | core.$ZodStringFormatParams): ZodMiniCustomStringFormat<"semver"> {
++  return core._stringFormat(ZodMiniCustomStringFormat, "semver", regexes.semver, _params) as any;
++}
++
+ // @__NO_SIDE_EFFECTS__
+ export function hash<Alg extends util.HashAlgorithm, Enc extends util.HashEncoding = "hex">(
+   alg: Alg,

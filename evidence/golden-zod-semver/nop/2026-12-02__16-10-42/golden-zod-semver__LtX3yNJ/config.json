@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/golden-zod-semver"
+    },
+    "trial_name": "golden-zod-semver__LtX3yNJ",
+    "trials_dir": "runs/harbor-final/nop/2026-12-02__16-10-42",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4f1bf111-82b0-4eb9-b9b8-7da1fe112489"
+}
