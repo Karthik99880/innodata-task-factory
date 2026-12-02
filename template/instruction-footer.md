@@ -11,3 +11,5 @@ The repository is at `/app` and uses pnpm. The `nub` tool that the `package.json
 - Format and lint: `pnpm exec biome check --write <files>`
 
 pnpm prints the warning "This project is configured to use nub" on every command. It is harmless.
+
+Before grading, everything outside `packages/zod/src` and `packages/mini/src`, and every `tests` directory, is reset to the original commit. Put your implementation in non-test source files under those two directories, and don't add or upgrade dependencies.

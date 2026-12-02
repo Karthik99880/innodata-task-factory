@@ -12,16 +12,7 @@ A pipeline that reads `colinhacks/zod` at a fixed commit and emits **≥5 featur
 - Rules: features only (no bug fixes), must not already exist upstream, 5 tasks differing in behaviour, no network/credentials in tests.
 
 ### Task package (one folder per task)
-```
-<task>/
-  instruction.md        # only file the AI under test sees
-  task.toml             # metadata, base_commit (40 chars), repo, license
-  environment/Dockerfile# zod at base_commit, pnpm install && pnpm build
-  solution/solve.sh     # applies solution/feature.patch
-  tests/test.sh         # runs vitest, writes /logs/verifier/reward.txt
-  tests/<feature>.test.ts
-  tests/fail_to_pass.json  tests/pass_to_pass.json
-```
+The format is frozen from `tasks/golden-zod-semver`. **`TASK_FORMAT.md` is the source of truth.**
 Reward: any regression fails → 0; else share of feature tests passing.
 
 ### Pipeline stages

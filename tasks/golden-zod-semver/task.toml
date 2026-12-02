@@ -5,7 +5,7 @@ artifacts = []
 name = "vydhyo/zod-semver-format"
 version = "1.0.0"
 description = "Add a z.semver() string format (SemVer 2.0.0) to zod classic and zod/mini."
-authors = []
+authors = [{ name = "Karthik B" }, { name = "Dheeraj Kumar" }, { name = "Karthik Vallala" }]
 keywords = ["zod", "typescript", "feature", "string-format", "golden"]
 
 [metadata]

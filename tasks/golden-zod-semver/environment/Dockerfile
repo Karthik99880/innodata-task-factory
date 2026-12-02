@@ -35,12 +35,16 @@ ENV CI=true \
 
 # The lockfile is Nub-written: it records workspace peers as `zod@4.6.7` with no snapshot
 # entry, so `pnpm install --frozen-lockfile` fails with ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY.
-# A non-frozen install keeps every pinned entry and only fills that gap; the lockfile is
-# then restored so the working tree is byte-identical to base_commit.
+# pnpm-lock.pinned.yaml is that lockfile repaired once with
+# `pnpm install --fix-lockfile --lockfile-only --ignore-scripts` (pnpm 10.34.9), so every build
+# installs exactly the same versions with --frozen-lockfile. The original lockfile is then
+# restored so the working tree is byte-identical to base_commit.
 # --ignore-scripts skips the workspace lifecycle scripts, which all call `nub` (root
 # `prepare` = husky git hooks, docs `postinstall` = fumadocs codegen); neither is needed
 # by the library or its tests. pnpm 10 already blocks dependency build scripts by default.
-RUN pnpm install --no-frozen-lockfile --ignore-scripts \
+COPY pnpm-lock.pinned.yaml /tmp/pnpm-lock.pinned.yaml
+RUN cp /tmp/pnpm-lock.pinned.yaml pnpm-lock.yaml \
+ && pnpm install --frozen-lockfile --ignore-scripts \
  && git checkout -- pnpm-lock.yaml
 
 # Equivalent of `nub run build` (zod and @zod/mini), minus the cosmetic biome reformat.

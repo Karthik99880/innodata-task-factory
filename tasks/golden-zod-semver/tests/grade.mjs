@@ -20,7 +20,9 @@ for (const { id, state } of results.tests) {
 const passed = (id) => status.get(id) === true;
 const p2pFailed = p2p.filter((id) => !passed(id));
 const f2pPassed = f2p.filter(passed);
-const reward = p2pFailed.length > 0 || f2p.length === 0 ? 0 : f2pPassed.length / f2p.length;
+// Unhandled errors (e.g. type errors in non-test source under typecheck) change no test state, so they zero the reward here.
+const unhandled = results.unhandledErrors ?? [];
+const reward = p2pFailed.length > 0 || f2p.length === 0 || unhandled.length > 0 ? 0 : f2pPassed.length / f2p.length;
 
 writeFileSync(rewardPath, `${Number.isInteger(reward) ? reward.toFixed(1) : reward}\n`);
 writeFileSync(
@@ -32,7 +34,7 @@ writeFileSync(
       pass_to_pass: { total: p2p.length, failed_count: p2pFailed.length, failed: p2pFailed.slice(0, 200) },
       tests_reported: results.tests.length,
       failed_modules: results.modules.filter((m) => m.state === "failed"),
-      unhandled_errors: results.unhandledErrors,
+      unhandled_errors: unhandled,
     },
     null,
     2
