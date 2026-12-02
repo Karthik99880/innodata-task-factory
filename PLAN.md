@@ -35,7 +35,8 @@ Reward: any regression fails → 0; else share of feature tests passing.
 
 ### Environment finding (showcase in the tech doc and deck)
 - **What's broken upstream:**
-  - At v4.6.7, zod's declared package manager is `nub@0.8.3`, which was compromised in a supply-chain attack in Sept 2026.
+  - At v4.6.7, zod's declared package manager is `nub@0.8.3`. We avoided it as a precaution: zod's `release.yml` records a 2026-09-21 incident where a stolen nubjs/nub push credential was used to publish packages. Cite that workflow comment and don't claim nub@0.8.3 itself is compromised.
+  - Every `package.json` script calls `nub`, so `pnpm build` and `pnpm test` fail with "nub: not found".
   - It has no pnpm workspace file.
   - Its lockfile fails `--frozen-lockfile`.
 - **Our fix:** a reproducible build with **pnpm only**:
