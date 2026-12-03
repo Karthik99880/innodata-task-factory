@@ -6,6 +6,8 @@ import argparse
 import subprocess
 from pathlib import Path
 
+from pipeline.snapshot import snapshot
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/colinhacks/zod.git"
 BASE_COMMIT = "b500a2ee95134f81d74da7911d7378dd2853d042"
@@ -20,10 +22,6 @@ def checkout(work: Path) -> Path:
                     ["git", "fetch", "-q", "--depth", "1", "origin", BASE_COMMIT], ["git", "checkout", "-q", "FETCH_HEAD"]):
             subprocess.run(cmd, cwd=repo, check=True)
     return repo
-
-
-def snapshot(work: Path) -> None:
-    raise NotImplementedError("step 2: index source, public API and existing tests")
 
 
 def propose(work: Path) -> None:
