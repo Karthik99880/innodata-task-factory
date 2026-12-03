@@ -1,413 +1,411 @@
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 2.71kB done
+#1 transferring dockerfile: 2.96kB done
 #1 DONE 0.0s
 
-#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
-#2 DONE 0.0s
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 ...
 
-#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 1.2s
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
 
 #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
 #4 CACHED
 
-#5 [auth] library/node:pull token for registry-1.docker.io
-#5 DONE 0.0s
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 ...
 
-#6 [internal] load metadata for docker.io/library/node:24-bookworm-slim
-#6 DONE 1.0s
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.4s
 
 #7 [internal] load .dockerignore
 #7 transferring context: 2B done
 #7 DONE 0.0s
 
-#8 [1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#8 [1/8] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 #8 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f done
 #8 CACHED
 
-#9 [2/7] RUN apt-get update  && apt-get install -y --no-install-recommends git ca-certificates  && rm -rf /var/lib/apt/lists/*
-#9 0.251 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-#9 0.274 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-#9 0.284 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
-#9 0.302 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
-#9 1.132 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
-#9 1.138 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [384 kB]
-#9 1.710 Fetched 9322 kB in 1s (6299 kB/s)
-#9 1.710 Reading package lists...
-#9 2.036 Reading package lists...
-#9 2.270 Building dependency tree...
-#9 2.322 Reading state information...
-#9 2.387 The following additional packages will be installed:
-#9 2.387   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
-#9 2.387   libgdbm6 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
-#9 2.387   libkrb5support0 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1
-#9 2.387   libsasl2-2 libsasl2-modules-db libssh2-1 libssl3 openssl perl
-#9 2.387   perl-modules-5.36
-#9 2.388 Suggested packages:
-#9 2.388   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
-#9 2.388   gitk gitweb git-cvs git-mediawiki git-svn gdbm-l10n krb5-doc krb5-user
-#9 2.388   sensible-utils perl-doc libterm-readline-gnu-perl
-#9 2.388   | libterm-readline-perl-perl make libtap-harness-archive-perl
-#9 2.388 Recommended packages:
-#9 2.388   patch less ssh-client krb5-locales libldap-common publicsuffix
-#9 2.388   libsasl2-modules netbase
-#9 2.456 The following NEW packages will be installed:
-#9 2.456   ca-certificates git git-man libbrotli1 libcurl3-gnutls liberror-perl
-#9 2.456   libexpat1 libgdbm-compat4 libgdbm6 libgssapi-krb5-2 libk5crypto3
-#9 2.456   libkeyutils1 libkrb5-3 libkrb5support0 libldap-2.5-0 libnghttp2-14
-#9 2.456   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
-#9 2.456   libssl3 openssl perl perl-modules-5.36
-#9 2.515 0 upgraded, 26 newly installed, 0 to remove and 6 not upgraded.
-#9 2.515 Need to get 21.7 MB of archives.
-#9 2.515 After this operation, 115 MB of additional disk space will be used.
-#9 2.515 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
-#9 2.716 Get:2 http://deb.debian.org/debian bookworm/main arm64 libgdbm6 arm64 1.23-3 [70.9 kB]
-#9 2.719 Get:3 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
-#9 2.727 Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
-#9 3.096 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
-#9 3.122 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
-#9 3.262 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
-#9 3.355 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 ca-certificates all 20250419~deb12u2 [161 kB]
-#9 3.365 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
-#9 3.388 Get:10 http://deb.debian.org/debian bookworm/main arm64 libkrb5support0 arm64 1.20.1-2+deb12u5 [32.6 kB]
-#9 3.389 Get:11 http://deb.debian.org/debian bookworm/main arm64 libk5crypto3 arm64 1.20.1-2+deb12u5 [79.9 kB]
-#9 3.396 Get:12 http://deb.debian.org/debian bookworm/main arm64 libkeyutils1 arm64 1.6.3-2 [8844 B]
-#9 3.396 Get:13 http://deb.debian.org/debian bookworm/main arm64 libkrb5-3 arm64 1.20.1-2+deb12u5 [316 kB]
-#9 3.425 Get:14 http://deb.debian.org/debian bookworm/main arm64 libgssapi-krb5-2 arm64 1.20.1-2+deb12u5 [124 kB]
-#9 3.427 Get:15 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10+deb12u1 [21.0 kB]
-#9 3.433 Get:16 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10+deb12u1 [58.3 kB]
-#9 3.440 Get:17 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
-#9 3.451 Get:18 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
-#9 3.457 Get:19 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
-#9 3.460 Get:20 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
-#9 3.464 Get:21 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
-#9 3.479 Get:22 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
-#9 3.594 Get:23 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
-#9 3.602 Get:24 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
-#9 3.604 Get:25 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
-#9 4.170 Get:26 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
-#9 5.072 debconf: delaying package configuration, since apt-utils is not installed
-#9 5.087 Fetched 21.7 MB in 2s (8757 kB/s)
-#9 5.105 Selecting previously unselected package perl-modules-5.36.
-#9 5.105 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6090 files and directories currently installed.)
-#9 5.123 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
-#9 5.124 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
-#9 5.328 Selecting previously unselected package libgdbm6:arm64.
-#9 5.329 Preparing to unpack .../01-libgdbm6_1.23-3_arm64.deb ...
-#9 5.331 Unpacking libgdbm6:arm64 (1.23-3) ...
-#9 5.344 Selecting previously unselected package libgdbm-compat4:arm64.
-#9 5.345 Preparing to unpack .../02-libgdbm-compat4_1.23-3_arm64.deb ...
-#9 5.346 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
-#9 5.362 Selecting previously unselected package libperl5.36:arm64.
-#9 5.362 Preparing to unpack .../03-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
-#9 5.365 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
-#9 5.586 Selecting previously unselected package perl.
-#9 5.587 Preparing to unpack .../04-perl_5.36.0-7+deb12u4_arm64.deb ...
-#9 5.596 Unpacking perl (5.36.0-7+deb12u4) ...
-#9 5.619 Selecting previously unselected package libssl3:arm64.
-#9 5.620 Preparing to unpack .../05-libssl3_3.0.22-1~deb12u2_arm64.deb ...
-#9 5.621 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) ...
-#9 5.697 Selecting previously unselected package openssl.
-#9 5.698 Preparing to unpack .../06-openssl_3.0.22-1~deb12u2_arm64.deb ...
-#9 5.699 Unpacking openssl (3.0.22-1~deb12u2) ...
-#9 5.757 Selecting previously unselected package ca-certificates.
-#9 5.758 Preparing to unpack .../07-ca-certificates_20250419~deb12u2_all.deb ...
-#9 5.759 Unpacking ca-certificates (20250419~deb12u2) ...
-#9 5.787 Selecting previously unselected package libbrotli1:arm64.
-#9 5.788 Preparing to unpack .../08-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
-#9 5.789 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
-#9 5.811 Selecting previously unselected package libkrb5support0:arm64.
-#9 5.812 Preparing to unpack .../09-libkrb5support0_1.20.1-2+deb12u5_arm64.deb ...
-#9 5.813 Unpacking libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
-#9 5.822 Selecting previously unselected package libk5crypto3:arm64.
-#9 5.823 Preparing to unpack .../10-libk5crypto3_1.20.1-2+deb12u5_arm64.deb ...
-#9 5.824 Unpacking libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
-#9 5.837 Selecting previously unselected package libkeyutils1:arm64.
-#9 5.838 Preparing to unpack .../11-libkeyutils1_1.6.3-2_arm64.deb ...
-#9 5.840 Unpacking libkeyutils1:arm64 (1.6.3-2) ...
-#9 5.851 Selecting previously unselected package libkrb5-3:arm64.
-#9 5.852 Preparing to unpack .../12-libkrb5-3_1.20.1-2+deb12u5_arm64.deb ...
-#9 5.853 Unpacking libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
-#9 5.876 Selecting previously unselected package libgssapi-krb5-2:arm64.
-#9 5.877 Preparing to unpack .../13-libgssapi-krb5-2_1.20.1-2+deb12u5_arm64.deb ...
-#9 5.877 Unpacking libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
-#9 5.889 Selecting previously unselected package libsasl2-modules-db:arm64.
-#9 5.890 Preparing to unpack .../14-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_arm64.deb ...
-#9 5.891 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
-#9 5.900 Selecting previously unselected package libsasl2-2:arm64.
-#9 5.901 Preparing to unpack .../15-libsasl2-2_2.1.28+dfsg-10+deb12u1_arm64.deb ...
-#9 5.902 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
-#9 5.912 Selecting previously unselected package libldap-2.5-0:arm64.
-#9 5.914 Preparing to unpack .../16-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
-#9 5.915 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
-#9 5.929 Selecting previously unselected package libnghttp2-14:arm64.
-#9 5.931 Preparing to unpack .../17-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
-#9 5.933 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
-#9 5.944 Selecting previously unselected package libpsl5:arm64.
-#9 5.945 Preparing to unpack .../18-libpsl5_0.21.2-1_arm64.deb ...
-#9 5.946 Unpacking libpsl5:arm64 (0.21.2-1) ...
-#9 5.957 Selecting previously unselected package librtmp1:arm64.
-#9 5.957 Preparing to unpack .../19-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
-#9 5.958 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
-#9 5.969 Selecting previously unselected package libssh2-1:arm64.
-#9 5.969 Preparing to unpack .../20-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
-#9 5.970 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
-#9 5.985 Selecting previously unselected package libcurl3-gnutls:arm64.
-#9 5.985 Preparing to unpack .../21-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
-#9 5.986 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
-#9 6.007 Selecting previously unselected package libexpat1:arm64.
-#9 6.008 Preparing to unpack .../22-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
-#9 6.009 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
-#9 6.021 Selecting previously unselected package liberror-perl.
-#9 6.021 Preparing to unpack .../23-liberror-perl_0.17029-2_all.deb ...
-#9 6.022 Unpacking liberror-perl (0.17029-2) ...
-#9 6.031 Selecting previously unselected package git-man.
-#9 6.032 Preparing to unpack .../24-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
-#9 6.033 Unpacking git-man (1:2.39.5-0+deb12u3) ...
-#9 6.083 Selecting previously unselected package git.
-#9 6.083 Preparing to unpack .../25-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
-#9 6.086 Unpacking git (1:2.39.5-0+deb12u3) ...
-#9 6.298 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
-#9 6.300 Setting up libkeyutils1:arm64 (1.6.3-2) ...
-#9 6.302 Setting up libpsl5:arm64 (0.21.2-1) ...
-#9 6.305 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
-#9 6.311 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
-#9 6.314 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
-#9 6.317 Setting up libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
-#9 6.320 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
-#9 6.322 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
-#9 6.324 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
-#9 6.326 Setting up libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
-#9 6.328 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
-#9 6.330 Setting up git-man (1:2.39.5-0+deb12u3) ...
-#9 6.332 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
-#9 6.335 Setting up libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
-#9 6.337 Setting up openssl (3.0.22-1~deb12u2) ...
-#9 6.340 Setting up libgdbm6:arm64 (1.23-3) ...
-#9 6.342 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
-#9 6.344 Setting up ca-certificates (20250419~deb12u2) ...
-#9 6.376 debconf: unable to initialize frontend: Dialog
-#9 6.376 debconf: (TERM is not set, so the dialog frontend is not usable.)
-#9 6.376 debconf: falling back to frontend: Readline
-#9 6.378 debconf: unable to initialize frontend: Readline
-#9 6.378 debconf: (This frontend requires a controlling tty.)
-#9 6.378 debconf: falling back to frontend: Teletype
-#9 6.533 Updating certificates in /etc/ssl/certs...
-#9 6.704 148 added, 0 removed; done.
-#9 6.714 Setting up libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
-#9 6.717 Setting up libgdbm-compat4:arm64 (1.23-3) ...
-#9 6.719 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
-#9 6.722 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
-#9 6.724 Setting up perl (5.36.0-7+deb12u4) ...
-#9 6.730 Setting up liberror-perl (0.17029-2) ...
-#9 6.733 Setting up git (1:2.39.5-0+deb12u3) ...
-#9 6.738 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-#9 6.754 Processing triggers for ca-certificates (20250419~deb12u2) ...
-#9 6.757 Updating certificates in /etc/ssl/certs...
-#9 6.881 0 added, 0 removed; done.
-#9 6.881 Running hooks in /etc/ca-certificates/update.d...
-#9 6.882 done.
-#9 DONE 7.0s
+#9 [internal] load build context
+#9 transferring context: 435.67kB done
+#9 DONE 0.0s
 
-#10 [3/7] RUN npm install -g pnpm@10.34.9
-#10 1.677 
-#10 1.677 added 1 package in 1s
-#10 1.678 npm notice
-#10 1.678 npm notice New major version of npm available! 11.21.3 -> 12.2.3
-#10 1.678 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-#10 1.678 npm notice To update run: npm install -g npm@12.2.3
-#10 1.678 npm notice
-#10 DONE 1.7s
+#10 [2/8] RUN apt-get update  && apt-get install -y --no-install-recommends git ca-certificates  && rm -rf /var/lib/apt/lists/*
+#10 0.134 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 0.157 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 0.167 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 0.186 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#10 1.025 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#10 1.026 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [384 kB]
+#10 1.524 Fetched 9322 kB in 1s (6589 kB/s)
+#10 1.524 Reading package lists...
+#10 1.720 Reading package lists...
+#10 1.895 Building dependency tree...
+#10 1.933 Reading state information...
+#10 1.990 The following additional packages will be installed:
+#10 1.990   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
+#10 1.990   libgdbm6 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#10 1.990   libkrb5support0 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1
+#10 1.990   libsasl2-2 libsasl2-modules-db libssh2-1 libssl3 openssl perl
+#10 1.990   perl-modules-5.36
+#10 1.990 Suggested packages:
+#10 1.990   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#10 1.990   gitk gitweb git-cvs git-mediawiki git-svn gdbm-l10n krb5-doc krb5-user
+#10 1.990   sensible-utils perl-doc libterm-readline-gnu-perl
+#10 1.990   | libterm-readline-perl-perl make libtap-harness-archive-perl
+#10 1.990 Recommended packages:
+#10 1.990   patch less ssh-client krb5-locales libldap-common publicsuffix
+#10 1.990   libsasl2-modules netbase
+#10 2.043 The following NEW packages will be installed:
+#10 2.043   ca-certificates git git-man libbrotli1 libcurl3-gnutls liberror-perl
+#10 2.043   libexpat1 libgdbm-compat4 libgdbm6 libgssapi-krb5-2 libk5crypto3
+#10 2.043   libkeyutils1 libkrb5-3 libkrb5support0 libldap-2.5-0 libnghttp2-14
+#10 2.044   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+#10 2.044   libssl3 openssl perl perl-modules-5.36
+#10 2.069 0 upgraded, 26 newly installed, 0 to remove and 6 not upgraded.
+#10 2.069 Need to get 21.7 MB of archives.
+#10 2.069 After this operation, 115 MB of additional disk space will be used.
+#10 2.069 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#10 2.271 Get:2 http://deb.debian.org/debian bookworm/main arm64 libgdbm6 arm64 1.23-3 [70.9 kB]
+#10 2.273 Get:3 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
+#10 2.281 Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
+#10 2.693 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
+#10 2.717 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
+#10 2.844 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
+#10 2.936 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 ca-certificates all 20250419~deb12u2 [161 kB]
+#10 3.021 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+#10 3.056 Get:10 http://deb.debian.org/debian bookworm/main arm64 libkrb5support0 arm64 1.20.1-2+deb12u5 [32.6 kB]
+#10 3.058 Get:11 http://deb.debian.org/debian bookworm/main arm64 libk5crypto3 arm64 1.20.1-2+deb12u5 [79.9 kB]
+#10 3.066 Get:12 http://deb.debian.org/debian bookworm/main arm64 libkeyutils1 arm64 1.6.3-2 [8844 B]
+#10 3.077 Get:13 http://deb.debian.org/debian bookworm/main arm64 libkrb5-3 arm64 1.20.1-2+deb12u5 [316 kB]
+#10 3.096 Get:14 http://deb.debian.org/debian bookworm/main arm64 libgssapi-krb5-2 arm64 1.20.1-2+deb12u5 [124 kB]
+#10 3.106 Get:15 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10+deb12u1 [21.0 kB]
+#10 3.110 Get:16 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10+deb12u1 [58.3 kB]
+#10 3.121 Get:17 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+#10 3.130 Get:18 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+#10 3.134 Get:19 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
+#10 3.139 Get:20 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+#10 3.144 Get:21 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+#10 3.154 Get:22 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
+#10 3.179 Get:23 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
+#10 3.184 Get:24 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
+#10 3.193 Get:25 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#10 3.357 Get:26 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
+#10 4.003 debconf: delaying package configuration, since apt-utils is not installed
+#10 4.014 Fetched 21.7 MB in 2s (11.4 MB/s)
+#10 4.023 Selecting previously unselected package perl-modules-5.36.
+#10 4.023 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6090 files and directories currently installed.)
+#10 4.036 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#10 4.036 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#10 4.177 Selecting previously unselected package libgdbm6:arm64.
+#10 4.178 Preparing to unpack .../01-libgdbm6_1.23-3_arm64.deb ...
+#10 4.180 Unpacking libgdbm6:arm64 (1.23-3) ...
+#10 4.189 Selecting previously unselected package libgdbm-compat4:arm64.
+#10 4.189 Preparing to unpack .../02-libgdbm-compat4_1.23-3_arm64.deb ...
+#10 4.190 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
+#10 4.198 Selecting previously unselected package libperl5.36:arm64.
+#10 4.199 Preparing to unpack .../03-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
+#10 4.199 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#10 4.373 Selecting previously unselected package perl.
+#10 4.374 Preparing to unpack .../04-perl_5.36.0-7+deb12u4_arm64.deb ...
+#10 4.376 Unpacking perl (5.36.0-7+deb12u4) ...
+#10 4.394 Selecting previously unselected package libssl3:arm64.
+#10 4.395 Preparing to unpack .../05-libssl3_3.0.22-1~deb12u2_arm64.deb ...
+#10 4.396 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) ...
+#10 4.461 Selecting previously unselected package openssl.
+#10 4.461 Preparing to unpack .../06-openssl_3.0.22-1~deb12u2_arm64.deb ...
+#10 4.462 Unpacking openssl (3.0.22-1~deb12u2) ...
+#10 4.516 Selecting previously unselected package ca-certificates.
+#10 4.516 Preparing to unpack .../07-ca-certificates_20250419~deb12u2_all.deb ...
+#10 4.517 Unpacking ca-certificates (20250419~deb12u2) ...
+#10 4.532 Selecting previously unselected package libbrotli1:arm64.
+#10 4.533 Preparing to unpack .../08-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+#10 4.533 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#10 4.550 Selecting previously unselected package libkrb5support0:arm64.
+#10 4.551 Preparing to unpack .../09-libkrb5support0_1.20.1-2+deb12u5_arm64.deb ...
+#10 4.551 Unpacking libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#10 4.559 Selecting previously unselected package libk5crypto3:arm64.
+#10 4.560 Preparing to unpack .../10-libk5crypto3_1.20.1-2+deb12u5_arm64.deb ...
+#10 4.561 Unpacking libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#10 4.570 Selecting previously unselected package libkeyutils1:arm64.
+#10 4.571 Preparing to unpack .../11-libkeyutils1_1.6.3-2_arm64.deb ...
+#10 4.571 Unpacking libkeyutils1:arm64 (1.6.3-2) ...
+#10 4.579 Selecting previously unselected package libkrb5-3:arm64.
+#10 4.579 Preparing to unpack .../12-libkrb5-3_1.20.1-2+deb12u5_arm64.deb ...
+#10 4.580 Unpacking libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#10 4.600 Selecting previously unselected package libgssapi-krb5-2:arm64.
+#10 4.600 Preparing to unpack .../13-libgssapi-krb5-2_1.20.1-2+deb12u5_arm64.deb ...
+#10 4.601 Unpacking libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#10 4.611 Selecting previously unselected package libsasl2-modules-db:arm64.
+#10 4.611 Preparing to unpack .../14-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+#10 4.612 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#10 4.619 Selecting previously unselected package libsasl2-2:arm64.
+#10 4.620 Preparing to unpack .../15-libsasl2-2_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+#10 4.620 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#10 4.629 Selecting previously unselected package libldap-2.5-0:arm64.
+#10 4.630 Preparing to unpack .../16-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+#10 4.630 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#10 4.643 Selecting previously unselected package libnghttp2-14:arm64.
+#10 4.644 Preparing to unpack .../17-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+#10 4.644 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#10 4.653 Selecting previously unselected package libpsl5:arm64.
+#10 4.654 Preparing to unpack .../18-libpsl5_0.21.2-1_arm64.deb ...
+#10 4.654 Unpacking libpsl5:arm64 (0.21.2-1) ...
+#10 4.663 Selecting previously unselected package librtmp1:arm64.
+#10 4.663 Preparing to unpack .../19-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+#10 4.664 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 4.672 Selecting previously unselected package libssh2-1:arm64.
+#10 4.673 Preparing to unpack .../20-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+#10 4.674 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#10 4.686 Selecting previously unselected package libcurl3-gnutls:arm64.
+#10 4.686 Preparing to unpack .../21-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
+#10 4.687 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#10 4.705 Selecting previously unselected package libexpat1:arm64.
+#10 4.705 Preparing to unpack .../22-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
+#10 4.706 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#10 4.715 Selecting previously unselected package liberror-perl.
+#10 4.716 Preparing to unpack .../23-liberror-perl_0.17029-2_all.deb ...
+#10 4.716 Unpacking liberror-perl (0.17029-2) ...
+#10 4.724 Selecting previously unselected package git-man.
+#10 4.725 Preparing to unpack .../24-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#10 4.725 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#10 4.775 Selecting previously unselected package git.
+#10 4.776 Preparing to unpack .../25-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
+#10 4.778 Unpacking git (1:2.39.5-0+deb12u3) ...
+#10 4.956 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#10 4.958 Setting up libkeyutils1:arm64 (1.6.3-2) ...
+#10 4.961 Setting up libpsl5:arm64 (0.21.2-1) ...
+#10 4.963 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#10 4.964 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
+#10 4.966 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#10 4.968 Setting up libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#10 4.970 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#10 4.972 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#10 4.974 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 4.976 Setting up libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#10 4.977 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#10 4.979 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#10 4.981 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#10 4.983 Setting up libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#10 4.985 Setting up openssl (3.0.22-1~deb12u2) ...
+#10 4.988 Setting up libgdbm6:arm64 (1.23-3) ...
+#10 4.989 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#10 4.991 Setting up ca-certificates (20250419~deb12u2) ...
+#10 5.017 debconf: unable to initialize frontend: Dialog
+#10 5.017 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 5.017 debconf: falling back to frontend: Readline
+#10 5.019 debconf: unable to initialize frontend: Readline
+#10 5.019 debconf: (This frontend requires a controlling tty.)
+#10 5.019 debconf: falling back to frontend: Teletype
+#10 5.138 Updating certificates in /etc/ssl/certs...
+#10 5.305 148 added, 0 removed; done.
+#10 5.313 Setting up libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#10 5.315 Setting up libgdbm-compat4:arm64 (1.23-3) ...
+#10 5.317 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#10 5.319 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#10 5.321 Setting up perl (5.36.0-7+deb12u4) ...
+#10 5.326 Setting up liberror-perl (0.17029-2) ...
+#10 5.327 Setting up git (1:2.39.5-0+deb12u3) ...
+#10 5.331 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 5.343 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#10 5.344 Updating certificates in /etc/ssl/certs...
+#10 5.462 0 added, 0 removed; done.
+#10 5.462 Running hooks in /etc/ca-certificates/update.d...
+#10 5.463 done.
+#10 DONE 5.5s
 
-#11 [4/7] WORKDIR /app
-#11 DONE 0.0s
+#11 [3/8] RUN npm install -g pnpm@10.34.9
+#11 1.043 
+#11 1.043 added 1 package in 890ms
+#11 1.044 npm notice
+#11 1.044 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#11 1.044 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 1.044 npm notice To update run: npm install -g npm@12.2.3
+#11 1.044 npm notice
+#11 DONE 1.1s
 
-#12 [5/7] RUN git init -q  && git remote add origin "https://github.com/colinhacks/zod.git"  && git fetch -q --depth 1 origin "b500a2ee95134f81d74da7911d7378dd2853d042"  && git checkout -q FETCH_HEAD  && git config user.email "task@factory.local" && git config user.name "task-factory"  && printf 'packages:\n  - "packages/*"\npackageManagerStrict: false\nmanagePackageManagerVersions: false\n' > pnpm-workspace.yaml  && printf 'pnpm-workspace.yaml\n' >> .git/info/exclude
-#12 DONE 2.5s
+#12 [4/8] WORKDIR /app
+#12 DONE 0.0s
 
-#13 [6/7] RUN pnpm install --no-frozen-lockfile --ignore-scripts  && git checkout -- pnpm-lock.yaml
-#13 0.327  WARN  This project is configured to use nub
-#13 0.339 Scope: all 9 workspace projects
-#13 0.380 Lockfile is up to date, resolution step is skipped
-#13 0.400  WARN  Broken lockfile: no entry for 'zod@4.6.7' in pnpm-lock.yaml
-#13 0.407  ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY  The lockfile is broken! Resolution step will be performed to fix it.
-#13 0.617 Progress: resolved 0, reused 0, downloaded 1, added 0
-#13 1.619 Progress: resolved 44, reused 0, downloaded 44, added 0
-#13 2.620 Progress: resolved 71, reused 0, downloaded 71, added 0
-#13 3.620 Progress: resolved 75, reused 0, downloaded 75, added 0
-#13 4.620 Progress: resolved 77, reused 0, downloaded 77, added 0
-#13 5.621 Progress: resolved 80, reused 0, downloaded 80, added 0
-#13 7.386 Progress: resolved 80, reused 0, downloaded 81, added 0
-#13 8.386 Progress: resolved 112, reused 0, downloaded 97, added 0
-#13 9.440 Progress: resolved 200, reused 0, downloaded 174, added 0
-#13 10.44 Progress: resolved 384, reused 0, downloaded 358, added 0
-#13 11.44 Progress: resolved 494, reused 0, downloaded 468, added 0
-#13 12.44 Progress: resolved 595, reused 0, downloaded 570, added 0
-#13 13.45 Progress: resolved 715, reused 0, downloaded 677, added 0
-#13 14.45 Progress: resolved 763, reused 0, downloaded 693, added 0
-#13 15.45 Progress: resolved 810, reused 0, downloaded 704, added 0
-#13 16.45 Progress: resolved 849, reused 0, downloaded 711, added 0
-#13 17.45 Progress: resolved 925, reused 0, downloaded 730, added 0
-#13 18.45 Progress: resolved 1001, reused 0, downloaded 798, added 0
-#13 19.15  WARN  Tarball download average speed 42 KiB/s (size 42 KiB) is below 50 KiB/s: https://registry.npmjs.org/sigstore/-/sigstore-1.9.0.tgz (GET)
-#13 19.43  WARN  Tarball download average speed 6 KiB/s (size 11 KiB) is below 50 KiB/s: https://registry.npmjs.org/is-generator-function/-/is-generator-function-1.1.0.tgz (GET)
-#13 19.45 Progress: resolved 1027, reused 0, downloaded 824, added 0
-#13 20.45 Progress: resolved 1092, reused 0, downloaded 898, added 0
-#13 21.45 Progress: resolved 1143, reused 0, downloaded 949, added 0
-#13 22.45 Progress: resolved 1228, reused 0, downloaded 1037, added 0
-#13 23.45 Progress: resolved 1261, reused 0, downloaded 1071, added 0
-#13 24.45 Progress: resolved 1269, reused 0, downloaded 1082, added 0
-#13 25.46 Progress: resolved 1270, reused 0, downloaded 1083, added 0
-#13 26.46 Progress: resolved 1274, reused 0, downloaded 1086, added 0
-#13 27.46 Progress: resolved 1274, reused 0, downloaded 1089, added 0
-#13 28.14  WARN  14 deprecated subdependencies found: @npmcli/move-file@2.0.1, @ungap/structured-clone@1.3.0, are-we-there-yet@3.0.1, gauge@4.0.4, glob@10.4.5, glob@11.0.2, glob@7.2.3, glob@8.1.0, inflight@1.0.6, node-domexception@1.0.0, npmlog@6.0.2, read-package-json@6.0.4, rimraf@3.0.2, tar@6.2.1
-#13 28.19 Packages: +1080
-#13 28.19 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-#13 28.46 Progress: resolved 1274, reused 0, downloaded 1089, added 73
-#13 28.98 Progress: resolved 1274, reused 0, downloaded 1089, added 1080, done
-#13 29.71  WARN  Issues with peer dependencies found
-#13 29.71 packages/bench
-#13 29.71 └─┬ typia 9.7.2
-#13 29.71   └── ✕ unmet peer typescript@">=4.8.0 <5.10.0": found 6.0.3
-#13 29.71 
-#13 29.71 devDependencies:
-#13 29.71 + @arethetypeswrong/cli 0.17.4
-#13 29.71 + @biomejs/biome 1.9.4
-#13 29.71 + @seriousme/openapi-schema-validator 2.9.0
-#13 29.71 + @types/benchmark 2.1.5
-#13 29.71 + @types/semver 7.7.0
-#13 29.71 + @web-std/file 3.0.3
-#13 29.71 + arktype 2.1.19
-#13 29.71 + benchmark 2.1.4
-#13 29.71 + chalk 5.4.1
-#13 29.71 + console-table-printer 2.12.1
-#13 29.71 + esbuild 0.25.5
-#13 29.71 + execa 9.5.2
-#13 29.71 + globby 16.2.0
-#13 29.71 + husky 9.1.7
-#13 29.71 + jsr 0.12.4
-#13 29.71 + lint-staged 16.4.0
-#13 29.71 + madge 8.0.0
-#13 29.71 + mitata 0.1.14
-#13 29.71 + prettier 3.5.3
-#13 29.71 + recheck 4.6.0-beta.3
-#13 29.71 + rolldown 1.0.0-beta.18
-#13 29.71 + rollup 4.60.2
-#13 29.71 + semver 7.7.2
-#13 29.71 + supershy 1.0.0
-#13 29.71 + tinybench 2.9.0
-#13 29.71 + ts-morph 28.0.0
-#13 29.71 + tsdown 0.21.10
-#13 29.71 + tslib 2.8.1 (2.9.1 is available)
-#13 29.71 + typescript 5.5.4
-#13 29.71 + vite 7.3.6
-#13 29.71 + vitest 4.1.5
-#13 29.71 + zod 4.6.7 <- packages/zod
-#13 29.71 + zod3 <- zod 3.24.3
-#13 29.71 + zshy 0.8.0
-#13 29.71 
-#13 29.73 Done in 29.5s using pnpm v10.34.9
-#13 DONE 30.1s
+#13 [5/8] RUN git init -q  && git remote add origin "https://github.com/colinhacks/zod.git"  && git fetch -q --depth 1 origin "b500a2ee95134f81d74da7911d7378dd2853d042"  && git checkout -q FETCH_HEAD  && git config user.email "task@factory.local" && git config user.name "task-factory"  && printf 'packages:\n  - "packages/*"\npackageManagerStrict: false\nmanagePackageManagerVersions: false\n' > pnpm-workspace.yaml  && printf 'pnpm-workspace.yaml\n' >> .git/info/exclude
+#13 DONE 3.5s
 
-#14 [7/7] RUN cd /app/packages/zod  && pnpm --reporter=silent exec zshy --project tsconfig.build.json  && node ../../scripts/write-stub-package-jsons.ts  && cd /app/packages/mini  && pnpm --reporter=silent exec zshy --project tsconfig.build.json  && cd /app  && test -z "$(git status --porcelain)"
-#14 0.695    ╔═══════════════════════════════════════════════╗
-#14 0.695    ║ zshy » the bundler-free TypeScript build tool ║
-#14 0.695    ╚═══════════════════════════════════════════════╝
-#14 0.695 »  Starting build...
-#14 0.695 »  Detected project root: /app/packages/zod
-#14 0.695 »  Reading package.json from ./package.json
-#14 0.704 »  Reading tsconfig from ./tsconfig.build.json
-#14 0.704 »  You're building your code to the project root. This means your compiled files will be generated alongside your source files.
-#14 0.704    Ensure that your "files" in package.json does not include TypeScript source files, or your users may experience .d.ts resolution issues in some environments:
-#14 0.704      "files": ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.d.ts", "**/*.d.mts", "**/*.d.cts"]
-#14 0.704 »  Determining entrypoints...
-#14 0.714    ╔════════════════════╤═════════════════════════════════╗
-#14 0.714    ║ Subpath            │ Entrypoint                      ║
-#14 0.714    ╟────────────────────┼─────────────────────────────────╢
-#14 0.714    ║ "zod"              │ ./src/index.ts                  ║
-#14 0.714    ║ "zod/mini"         │ ./src/mini/index.ts             ║
-#14 0.714    ║ "zod/compile"      │ ./src/compile.ts                ║
-#14 0.714    ║ "zod/locales"      │ ./src/locales/index.ts          ║
-#14 0.714    ║ "zod/v3"           │ ./src/v3/index.ts               ║
-#14 0.714    ║ "zod/v4"           │ ./src/v4/index.ts               ║
-#14 0.714    ║ "zod/v4-mini"      │ ./src/v4-mini/index.ts          ║
-#14 0.714    ║ "zod/v4/mini"      │ ./src/v4/mini/index.ts          ║
-#14 0.714    ║ "zod/v4/core"      │ ./src/v4/core/index.ts          ║
-#14 0.714    ║ "zod/v4/locales"   │ ./src/v4/locales/index.ts       ║
-#14 0.714    ║ "zod/v4/locales/*" │ ./src/v4/locales/* (64 matches) ║
-#14 0.714    ╚════════════════════╧═════════════════════════════════╝
-#14 0.715 »  Resolved build paths:
-#14 0.715    ╔══════════╤═══════════════╗
-#14 0.715    ║ Location │ Resolved path ║
-#14 0.715    ╟──────────┼───────────────╢
-#14 0.715    ║ rootDir  │ ./src         ║
-#14 0.715    ║ outDir   │ .             ║
-#14 0.715    ╚══════════╧═══════════════╝
-#14 0.715 »  Package is an ES module (package.json#/type is "module")
-#14 0.715 »  Skipping cleanup of outDir as it contains source files
-#14 0.715 »  Skipping cleanup of declarationDir as it contains source files
-#14 0.715 »  Building CJS... (rewriting .ts -> .cjs/.d.cts)
-#14 3.369 »  Building ESM...
-#14 5.296 »  Updating package.json...
-#14 5.297 »  Updating jsr.json...
-#14 5.297 »  Reading jsr.json from ./jsr.json
-#14 5.298 »  Build complete! ✅
-#14 5.416 ✅ Created locales/package.json
-#14 5.416 ✅ Created mini/package.json
-#14 5.416 ✅ Created v3/package.json
-#14 5.416 ✅ Created v4/classic/package.json
-#14 5.416 ✅ Created v4/core/package.json
-#14 5.416 ✅ Created v4/package.json
-#14 5.416 ✅ Created v4/locales/package.json
-#14 5.416 ✅ Created v4/mini/package.json
-#14 5.416 ✅ Created v4-mini/package.json
-#14 5.417 
-#14 5.417 ✨ Done! All stub package.json files have been created.
-#14 5.686    ╔═══════════════════════════════════════════════╗
-#14 5.686    ║ zshy » the bundler-free TypeScript build tool ║
-#14 5.686    ╚═══════════════════════════════════════════════╝
-#14 5.686 »  Starting build...
-#14 5.687 »  Detected project root: /app/packages/mini
-#14 5.687 »  Reading package.json from ./package.json
-#14 5.692 »  Reading tsconfig from ./tsconfig.build.json
-#14 5.692 »  You're building your code to the project root. This means your compiled files will be generated alongside your source files.
-#14 5.692    Ensure that your "files" in package.json does not include TypeScript source files, or your users may experience .d.ts resolution issues in some environments:
-#14 5.692      "files": ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.d.ts", "**/*.d.mts", "**/*.d.cts"]
-#14 5.692 »  Determining entrypoints...
-#14 5.694    ╔═════════════╤════════════════╗
-#14 5.694    ║ Subpath     │ Entrypoint     ║
-#14 5.694    ╟─────────────┼────────────────╢
-#14 5.694    ║ "@zod/mini" │ ./src/index.ts ║
-#14 5.694    ╚═════════════╧════════════════╝
-#14 5.694 »  Resolved build paths:
-#14 5.695    ╔══════════╤═══════════════╗
-#14 5.695    ║ Location │ Resolved path ║
-#14 5.695    ╟──────────┼───────────────╢
-#14 5.695    ║ rootDir  │ ./src         ║
-#14 5.695    ║ outDir   │ .             ║
-#14 5.695    ╚══════════╧═══════════════╝
-#14 5.695 »  Package is an ES module (package.json#/type is "module")
-#14 5.695 »  Skipping cleanup of outDir as it contains source files
-#14 5.695 »  Skipping cleanup of declarationDir as it contains source files
-#14 5.695 »  Building CJS... (rewriting .ts -> .cjs/.d.cts)
-#14 5.884 »  Building ESM...
-#14 6.009 »  Updating package.json...
-#14 6.010 »  Updating jsr.json...
-#14 6.010 »  Reading jsr.json from ./jsr.json
-#14 6.011 »  Build complete! ✅
-#14 DONE 6.1s
+#14 [6/8] COPY pnpm-lock.pinned.yaml /tmp/pnpm-lock.pinned.yaml
+#14 DONE 0.0s
 
-#15 exporting to image
-#15 exporting layers
-#15 exporting layers 18.1s done
-#15 exporting manifest sha256:1f7649dd08db959aa961f30dd17fa1e838009322580075fb28b9b6d3e1e662fb done
-#15 exporting config sha256:faff36cef330c3a8fe49ac291ba9b521ad3d536f9cbb19205fa7f07724a65593 done
-#15 exporting attestation manifest sha256:1e5f4930c1aee9f44a2dc7ac54ebb56773452fc11ae2bc4c3ed27d618848af07 done
-#15 exporting manifest list sha256:219aab37c1c967d2c864da3c6471bf7124c172d88272bba3b088c41de834dfed done
-#15 naming to docker.io/library/zod-base:4.6.7-nonub done
-#15 unpacking to docker.io/library/zod-base:4.6.7-nonub
-#15 unpacking to docker.io/library/zod-base:4.6.7-nonub 12.7s done
-#15 DONE 30.9s
+#15 [7/8] RUN cp /tmp/pnpm-lock.pinned.yaml pnpm-lock.yaml  && pnpm install --frozen-lockfile --ignore-scripts  && git checkout -- pnpm-lock.yaml
+#15 0.257  WARN  This project is configured to use nub
+#15 0.267 Scope: all 9 workspace projects
+#15 0.293 Lockfile is up to date, resolution step is skipped
+#15 0.323 Progress: resolved 1, reused 0, downloaded 0, added 0
+#15 0.375 Packages: +1081
+#15 0.375 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#15 1.324 Progress: resolved 1081, reused 0, downloaded 76, added 76
+#15 2.325 Progress: resolved 1081, reused 0, downloaded 143, added 144
+#15 3.326 Progress: resolved 1081, reused 0, downloaded 371, added 370
+#15 4.330 Progress: resolved 1081, reused 0, downloaded 481, added 483
+#15 5.336 Progress: resolved 1081, reused 0, downloaded 543, added 545
+#15 6.337 Progress: resolved 1081, reused 0, downloaded 659, added 662
+#15 7.337 Progress: resolved 1081, reused 0, downloaded 779, added 782
+#15 8.337 Progress: resolved 1081, reused 0, downloaded 864, added 867
+#15 9.338 Progress: resolved 1081, reused 0, downloaded 924, added 927
+#15 10.21  WARN  Tarball download average speed 1 KiB/s (size 5 KiB) is below 50 KiB/s: https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-5.0.0.tgz (GET)
+#15 10.34 Progress: resolved 1081, reused 0, downloaded 968, added 971
+#15 11.34 Progress: resolved 1081, reused 0, downloaded 1023, added 1026
+#15 12.34 Progress: resolved 1081, reused 0, downloaded 1065, added 1068
+#15 13.34 Progress: resolved 1081, reused 0, downloaded 1068, added 1071
+#15 14.34 Progress: resolved 1081, reused 0, downloaded 1070, added 1073
+#15 15.34 Progress: resolved 1081, reused 0, downloaded 1071, added 1074
+#15 16.81 Progress: resolved 1081, reused 0, downloaded 1072, added 1074
+#15 17.81 Progress: resolved 1081, reused 0, downloaded 1072, added 1075
+#15 18.81 Progress: resolved 1081, reused 0, downloaded 1073, added 1076
+#15 20.09 Progress: resolved 1081, reused 0, downloaded 1074, added 1076
+#15 21.10 Progress: resolved 1081, reused 0, downloaded 1076, added 1079
+#15 21.39 Progress: resolved 1081, reused 0, downloaded 1078, added 1081, done
+#15 21.90 
+#15 21.90 devDependencies:
+#15 21.90 + @arethetypeswrong/cli 0.17.4
+#15 21.90 + @biomejs/biome 1.9.4
+#15 21.90 + @seriousme/openapi-schema-validator 2.9.0
+#15 21.90 + @types/benchmark 2.1.5
+#15 21.90 + @types/semver 7.7.0
+#15 21.90 + @web-std/file 3.0.3
+#15 21.90 + arktype 2.1.19
+#15 21.90 + benchmark 2.1.4
+#15 21.90 + chalk 5.4.1
+#15 21.90 + console-table-printer 2.12.1
+#15 21.90 + esbuild 0.25.5
+#15 21.90 + execa 9.5.2
+#15 21.90 + globby 16.2.0
+#15 21.90 + husky 9.1.7
+#15 21.90 + jsr 0.12.4
+#15 21.90 + lint-staged 16.4.0
+#15 21.90 + madge 8.0.0
+#15 21.90 + mitata 0.1.14
+#15 21.90 + prettier 3.5.3
+#15 21.90 + recheck 4.6.0-beta.3
+#15 21.90 + rolldown 1.0.0-beta.18
+#15 21.90 + rollup 4.60.2
+#15 21.90 + semver 7.7.2
+#15 21.90 + supershy 1.0.0
+#15 21.90 + tinybench 2.9.0
+#15 21.90 + ts-morph 28.0.0
+#15 21.90 + tsdown 0.21.10
+#15 21.90 + tslib 2.8.1
+#15 21.90 + typescript 5.5.4
+#15 21.90 + vite 7.3.6
+#15 21.90 + vitest 4.1.5
+#15 21.90 + zod 4.6.7 <- packages/zod
+#15 21.90 + zod3 <- zod 3.24.3
+#15 21.90 + zshy 0.8.0
+#15 21.90 
+#15 21.92 Done in 21.8s using pnpm v10.34.9
+#15 DONE 22.3s
+
+#16 [8/8] RUN cd /app/packages/zod  && pnpm --reporter=silent exec zshy --project tsconfig.build.json  && node ../../scripts/write-stub-package-jsons.ts  && cd /app/packages/mini  && pnpm --reporter=silent exec zshy --project tsconfig.build.json  && cd /app  && test -z "$(git status --porcelain)"
+#16 0.624    ╔═══════════════════════════════════════════════╗
+#16 0.624    ║ zshy » the bundler-free TypeScript build tool ║
+#16 0.624    ╚═══════════════════════════════════════════════╝
+#16 0.624 »  Starting build...
+#16 0.624 »  Detected project root: /app/packages/zod
+#16 0.624 »  Reading package.json from ./package.json
+#16 0.630 »  Reading tsconfig from ./tsconfig.build.json
+#16 0.630 »  You're building your code to the project root. This means your compiled files will be generated alongside your source files.
+#16 0.630    Ensure that your "files" in package.json does not include TypeScript source files, or your users may experience .d.ts resolution issues in some environments:
+#16 0.630      "files": ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.d.ts", "**/*.d.mts", "**/*.d.cts"]
+#16 0.630 »  Determining entrypoints...
+#16 0.639    ╔════════════════════╤═════════════════════════════════╗
+#16 0.639    ║ Subpath            │ Entrypoint                      ║
+#16 0.639    ╟────────────────────┼─────────────────────────────────╢
+#16 0.639    ║ "zod"              │ ./src/index.ts                  ║
+#16 0.639    ║ "zod/mini"         │ ./src/mini/index.ts             ║
+#16 0.639    ║ "zod/compile"      │ ./src/compile.ts                ║
+#16 0.639    ║ "zod/locales"      │ ./src/locales/index.ts          ║
+#16 0.639    ║ "zod/v3"           │ ./src/v3/index.ts               ║
+#16 0.639    ║ "zod/v4"           │ ./src/v4/index.ts               ║
+#16 0.639    ║ "zod/v4-mini"      │ ./src/v4-mini/index.ts          ║
+#16 0.639    ║ "zod/v4/mini"      │ ./src/v4/mini/index.ts          ║
+#16 0.639    ║ "zod/v4/core"      │ ./src/v4/core/index.ts          ║
+#16 0.639    ║ "zod/v4/locales"   │ ./src/v4/locales/index.ts       ║
+#16 0.639    ║ "zod/v4/locales/*" │ ./src/v4/locales/* (64 matches) ║
+#16 0.639    ╚════════════════════╧═════════════════════════════════╝
+#16 0.639 »  Resolved build paths:
+#16 0.639    ╔══════════╤═══════════════╗
+#16 0.639    ║ Location │ Resolved path ║
+#16 0.639    ╟──────────┼───────────────╢
+#16 0.639    ║ rootDir  │ ./src         ║
+#16 0.639    ║ outDir   │ .             ║
+#16 0.639    ╚══════════╧═══════════════╝
+#16 0.639 »  Package is an ES module (package.json#/type is "module")
+#16 0.639 »  Skipping cleanup of outDir as it contains source files
+#16 0.639 »  Skipping cleanup of declarationDir as it contains source files
+#16 0.639 »  Building CJS... (rewriting .ts -> .cjs/.d.cts)
+#16 2.800 »  Building ESM...
+#16 4.562 »  Updating package.json...
+#16 4.563 »  Updating jsr.json...
+#16 4.563 »  Reading jsr.json from ./jsr.json
+#16 4.563 »  Build complete! ✅
+#16 4.702 ✅ Created locales/package.json
+#16 4.702 ✅ Created mini/package.json
+#16 4.702 ✅ Created v3/package.json
+#16 4.702 ✅ Created v4/classic/package.json
+#16 4.702 ✅ Created v4/core/package.json
+#16 4.702 ✅ Created v4/package.json
+#16 4.702 ✅ Created v4/locales/package.json
+#16 4.702 ✅ Created v4/mini/package.json
+#16 4.702 ✅ Created v4-mini/package.json
+#16 4.702 
+#16 4.702 ✨ Done! All stub package.json files have been created.
+#16 4.951    ╔═══════════════════════════════════════════════╗
+#16 4.951    ║ zshy » the bundler-free TypeScript build tool ║
+#16 4.951    ╚═══════════════════════════════════════════════╝
+#16 4.951 »  Starting build...
+#16 4.951 »  Detected project root: /app/packages/mini
+#16 4.951 »  Reading package.json from ./package.json
+#16 4.956 »  Reading tsconfig from ./tsconfig.build.json
+#16 4.956 »  You're building your code to the project root. This means your compiled files will be generated alongside your source files.
+#16 4.956    Ensure that your "files" in package.json does not include TypeScript source files, or your users may experience .d.ts resolution issues in some environments:
+#16 4.956      "files": ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.d.ts", "**/*.d.mts", "**/*.d.cts"]
+#16 4.956 »  Determining entrypoints...
+#16 4.958    ╔═════════════╤════════════════╗
+#16 4.958    ║ Subpath     │ Entrypoint     ║
+#16 4.958    ╟─────────────┼────────────────╢
+#16 4.958    ║ "@zod/mini" │ ./src/index.ts ║
+#16 4.958    ╚═════════════╧════════════════╝
+#16 4.958 »  Resolved build paths:
+#16 4.958    ╔══════════╤═══════════════╗
+#16 4.958    ║ Location │ Resolved path ║
+#16 4.958    ╟──────────┼───────────────╢
+#16 4.958    ║ rootDir  │ ./src         ║
+#16 4.958    ║ outDir   │ .             ║
+#16 4.958    ╚══════════╧═══════════════╝
+#16 4.958 »  Package is an ES module (package.json#/type is "module")
+#16 4.958 »  Skipping cleanup of outDir as it contains source files
+#16 4.958 »  Skipping cleanup of declarationDir as it contains source files
+#16 4.958 »  Building CJS... (rewriting .ts -> .cjs/.d.cts)
+#16 5.111 »  Building ESM...
+#16 5.207 »  Updating package.json...
+#16 5.207 »  Updating jsr.json...
+#16 5.207 »  Reading jsr.json from ./jsr.json
+#16 5.207 »  Build complete! ✅
+#16 DONE 5.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 15.7s done
+#17 exporting manifest sha256:cf75bdcd0ac786bf556c75fa4049a78d344aba7764a47b5de43723629bcd8f2a done
+#17 exporting config sha256:b1f7da422dd598a40e097b6b21f480d8c51b08db4a5a141765d97951d9a7dd1e done
+#17 exporting attestation manifest sha256:f312bdfff791cffff6bccffceeea1036ab8b4ad2e90e9cc0b8a037961b5db854 done
+#17 exporting manifest list sha256:29245599f388f9dc970c3a3904411cd9468d41ac006f23fecc95581753e91630 done
+#17 naming to docker.io/library/zod-base:4.6.7 done
+#17 unpacking to docker.io/library/zod-base:4.6.7
+#17 unpacking to docker.io/library/zod-base:4.6.7 9.8s done
+#17 DONE 25.6s

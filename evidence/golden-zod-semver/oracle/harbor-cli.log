@@ -1,4 +1,4 @@
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:58 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:33 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,9 +13,9 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 58s
-Results written to runs/harbor-final/oracle/2026-12-02__16-11-55/result.json
-Inspect results by running `harbor view runs/harbor-final/oracle`
+Total runtime: 33s
+Results written to runs/item1/harbor/oracle/2026-12-03__12-52-49/result.json
+Inspect results by running `harbor view runs/item1/harbor/oracle`
 Share results by running `harbor upload 
-runs/harbor-final/oracle/2026-12-02__16-11-55`
+runs/item1/harbor/oracle/2026-12-03__12-52-49`
 

@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "../innodata-task-factory-repo/tasks/golden-zod-semver"
+    },
+    "trial_name": "golden-zod-semver__7zW29LT",
+    "trials_dir": "runs/item1/harbor/oracle/2026-12-03__12-52-49",
+    "environment": {
+        "type": "docker",
+        "force_build": true,
+        "delete": false
+    },
+    "job_id": "df62c6f7-b0b7-4f6c-982e-b25cda9f80a3"
+}

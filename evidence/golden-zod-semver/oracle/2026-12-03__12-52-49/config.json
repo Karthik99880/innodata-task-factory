@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "runs/item1/harbor/oracle",
+    "environment": {
+        "type": "docker",
+        "force_build": true,
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "../innodata-task-factory-repo/tasks/golden-zod-semver"
+        }
+    ]
+}

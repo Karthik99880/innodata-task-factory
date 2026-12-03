@@ -1,0 +1,16 @@
+{
+  "reward": 1,
+  "fail_to_pass": {
+    "total": 30,
+    "passed": 30,
+    "failed": []
+  },
+  "pass_to_pass": {
+    "total": 5629,
+    "failed_count": 0,
+    "failed": []
+  },
+  "tests_reported": 8364,
+  "failed_modules": [],
+  "unhandled_errors": []
+}

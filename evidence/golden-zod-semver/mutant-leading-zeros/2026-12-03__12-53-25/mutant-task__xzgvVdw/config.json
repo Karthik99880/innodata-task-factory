@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "runs/item1/mutant-task"
+    },
+    "trial_name": "mutant-task__xzgvVdw",
+    "trials_dir": "runs/item1/harbor/mutant-leading-zeros/2026-12-03__12-53-25",
+    "environment": {
+        "type": "docker",
+        "force_build": true,
+        "delete": false
+    },
+    "job_id": "18e9e0a1-3a55-4394-8e3b-a927a3643202"
+}

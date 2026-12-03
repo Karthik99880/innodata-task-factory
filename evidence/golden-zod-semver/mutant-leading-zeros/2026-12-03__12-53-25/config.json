@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-03__12-53-25",
+    "jobs_dir": "runs/item1/harbor/mutant-leading-zeros",
+    "environment": {
+        "type": "docker",
+        "force_build": true,
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/item1/mutant-task"
+        }
+    ]
+}

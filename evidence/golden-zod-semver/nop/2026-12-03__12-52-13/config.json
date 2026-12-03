@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "runs/item1/harbor/nop",
+    "environment": {
+        "type": "docker",
+        "force_build": true,
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "../innodata-task-factory-repo/tasks/golden-zod-semver"
+        }
+    ]
+}
