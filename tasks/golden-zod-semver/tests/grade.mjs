@@ -1,8 +1,5 @@
-// Turns the reporter output into the Harbor reward.
-//   any pass_to_pass test not passed (failed, skipped or missing) -> 0
-//   otherwise                                                    -> passed fail_to_pass / all fail_to_pass
-// A test ID that occurs more than once counts as passed only if every occurrence passed.
-// Usage: node grade.mjs <results.json> <fail_to_pass.json> <pass_to_pass.json> <reward.txt> <grading.json>
+// reward = 0 if any p2p test is not passed or vitest reported unhandled errors, else passed f2p / total f2p.
+// A test ID reported more than once counts as passed only if every occurrence passed.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const [resultsPath, f2pPath, p2pPath, rewardPath, gradingPath] = process.argv.slice(2);
@@ -20,7 +17,6 @@ for (const { id, state } of results.tests) {
 const passed = (id) => status.get(id) === true;
 const p2pFailed = p2p.filter((id) => !passed(id));
 const f2pPassed = f2p.filter(passed);
-// Unhandled errors (e.g. type errors in non-test source under typecheck) change no test state, so they zero the reward here.
 const unhandled = results.unhandledErrors ?? [];
 const reward = p2pFailed.length > 0 || f2p.length === 0 || unhandled.length > 0 ? 0 : f2pPassed.length / f2p.length;
 

@@ -1,6 +1,4 @@
-// Vitest reporter that records every test as "<project>::<file>::<fullName>" with its state.
-// The built-in JSON reporter has no project field, and zod's compile-mode project re-runs
-// the zod suite, so file + name alone is not unique.
+// Records each test as "<project>::<file>::<fullName>": the JSON reporter has no project, and compile-mode re-runs the zod suite.
 import { writeFileSync } from "node:fs";
 import { relative } from "node:path";
 
