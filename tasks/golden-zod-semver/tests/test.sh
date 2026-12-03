@@ -35,8 +35,17 @@ cp -r /tests/files/. "$REPO/"
 PROJECT_ARGS=()
 for p in "${PROJECTS[@]}"; do PROJECT_ARGS+=(--project "$p"); done
 VITEST_RESULTS_PATH="$LOGS/results.json" pnpm --reporter=silent exec vitest run "${PROJECT_ARGS[@]}" \
-  --reporter=default --reporter=/tests/reporter.mjs > "$LOGS/vitest.log" 2>&1
+  --exclude '**/redos.test.ts' --reporter=default --reporter=/tests/reporter.mjs > "$LOGS/vitest.log" 2>&1
 echo "vitest exit code: $?" >> "$LOGS/vitest.log"
+VITEST_RESULTS_PATH="$LOGS/results-redos.json" pnpm --reporter=silent exec vitest run redos.test.ts "${PROJECT_ARGS[@]}" \
+  --passWithNoTests --reporter=default --reporter=/tests/reporter.mjs > "$LOGS/vitest-redos.log" 2>&1
+echo "vitest exit code: $?" >> "$LOGS/vitest-redos.log"
+node -e 'const fs = require("fs"), [a, b] = process.argv.slice(1);
+if (fs.existsSync(a) && fs.existsSync(b)) {
+  const r = JSON.parse(fs.readFileSync(a)), s = JSON.parse(fs.readFileSync(b));
+  for (const k of ["tests", "modules", "unhandledErrors"]) r[k].push(...s[k]);
+  fs.writeFileSync(a, JSON.stringify(r));
+}' "$LOGS/results.json" "$LOGS/results-redos.json"
 
 node /tests/grade.mjs "$LOGS/results.json" /tests/fail_to_pass.json /tests/pass_to_pass.json \
   "$LOGS/reward.txt" "$LOGS/grading.json"

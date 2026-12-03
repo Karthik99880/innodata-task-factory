@@ -44,7 +44,7 @@ Every generated task is one folder that `harbor run -p <task> -a nop|oracle -k 1
 3. Copies `tests/files/` into `/app`.
 4. Rebuilds zod and @zod/mini with `zshy` directly (no nub, no biome reformat).
 5. Runs vitest once over the four projects with the reporter.
-6. Grades (any vitest unhandled error also gives 0) and writes `/logs/verifier/{reward.txt, grading.json, results.json, vitest.log, build.log, restore.log}`.
+6. Grades (any vitest unhandled error also gives 0) and writes `/logs/verifier/{reward.txt, grading.json, results.json, vitest.log, vitest-redos.log, build.log, restore.log}`.
 
 Verifier mode is `shared`. `harbor lint` flags this (`shared-verifier`). Separate mode would only pass declared artifacts to the verifier, and that would mean shipping /app with its node_modules. Step 2 is the mitigation.
 
@@ -67,13 +67,13 @@ Verifier mode is `shared`. `harbor lint` flags this (`shared-verifier`). Separat
 
 ## Evidence (evidence/golden-zod-semver)
 
-These runs predate the hardening commit: the pinned lockfile, the full reset, the unhandled-error rule and p2p 5631 → 5629. Re-run nop, oracle and mutant on the current files before quoting them.
+Re-run in Docker on the hardened verifier and pinned lockfile (cold build, Harbor 0.25.0). With 2 CPUs the oracle still scores 1.0, but `redos.test.ts` took 35 s of its 60 s timeout, and on a loaded 10-core machine it timed out once. So test.sh now runs it alone, after the main run (`vitest-redos.log`), and merges its results into `results.json`.
 
 | run | agent | reward | f2p | p2p failed |
 |---|---|---|---|---|
-| nop | nop | 0.0 | 0/30 | 0/5631 |
-| oracle | oracle | 1.0 | 30/30 | 0/5631 |
-| mutant-leading-zeros | oracle with `mutant.patch` (regex accepts leading zeros) | 0.8 | 24/30 | 0/5631 |
+| nop | nop | 0.0 | 0/30 | 0/5629 |
+| oracle | oracle | 1.0 | 30/30 | 0/5629 |
+| mutant-leading-zeros | oracle with `mutant.patch` (regex accepts leading zeros) | 0.8 | 24/30 | 0/5629 |
 
 `derive_lists-summary.json`: 0 regressions and 0 base failures. The 30 f2p tests fail before the patch and pass after.
 A case where p2p caught a real regression: adding `semver: "semantic version"` to `locales/en.ts` failed `core/tests/locales/parity.test.ts` (every locale must translate every `en` key), so the reference solution had to drop it.
