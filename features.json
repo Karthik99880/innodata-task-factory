@@ -1,0 +1,144 @@
+[
+ {
+  "id": "semver",
+  "category": "string-format",
+  "api": "z.semver(params?) in zod (classic) and zod/mini; pattern exported as z.regexes.semver",
+  "summary": "String format that validates Semantic Versioning 2.0.0 version strings.",
+  "behavior": [
+   "MAJOR.MINOR.PATCH of non-negative integers without leading zeros, arbitrarily large",
+   "optional pre-release (-id.id) and build metadata (+id.id) per the SemVer 2.0.0 grammar",
+   "invalid strings give one invalid_format issue with format 'semver'; default classic message 'Invalid semver'",
+   "toJSONSchema gives type string, format semver, pattern z.regexes.semver.source"
+  ],
+  "edge_cases": [
+   "leading v",
+   "1.2.3-01",
+   "empty pre-release or build part",
+   "fourth component",
+   "non-string input"
+  ],
+  "mini": "z.semver() from zod/mini, used with z.parse/z.safeParse and as a .check() on z.string()"
+ },
+ {
+  "id": "max-issues",
+  "category": "parse-control",
+  "api": "parse/safeParse/parseAsync/safeParseAsync(data, { maxIssues: n }) in classic; z.parse(schema, data, { maxIssues: n }) and friends in mini (a new ParseContext option)",
+  "summary": "Parse option that stops validation once n issues have been collected and reports at most n issues.",
+  "behavior": [
+   "the error holds exactly min(n, total) issues, the first ones in normal order",
+   "once n issues are collected, object properties, array items, record/map/set entries and tuple items after that point are not validated (refinements on them are not called)",
+   "valid data parses to the same output as without the option; omitting the option keeps today's behaviour",
+   "works for sync and async parsing, and in both classic and mini",
+   "a non-positive or non-integer maxIssues throws an Error when parsing starts"
+  ],
+  "edge_cases": [
+   "maxIssues: 1",
+   "n larger than the total",
+   "nested containers",
+   "several issues from one string's checks",
+   "unions"
+  ],
+  "mini": "the same option through z.parse/z.safeParse/z.parseAsync/z.safeParseAsync in zod/mini"
+ },
+ {
+  "id": "redact",
+  "category": "error-reporting",
+  "api": "schema.redact() in classic; z.redact(schema) in zod/mini (and classic z.redact for parity)",
+  "summary": "Marks a schema as sensitive so its input value never appears in issues or reaches error-map functions.",
+  "behavior": [
+   "parsing a valid value returns the real value unchanged",
+   "with reportInput: true, issues raised by a redacted schema or anything inside it carry input '[REDACTED]' instead of the value",
+   "custom error functions (schema-level, parse-level and z.config) receive '[REDACTED]' as iss.input for those issues",
+   "issues outside the redacted subtree are unaffected; paths, codes and messages are otherwise unchanged",
+   "the redacted schema keeps its type, so z.infer is unchanged"
+  ],
+  "edge_cases": [
+   "redacted field inside an object",
+   "redacted object with nested issues",
+   "refinements on a redacted schema",
+   "async parse",
+   "without reportInput no input key at all"
+  ],
+  "mini": "z.redact(schema) from zod/mini with z.safeParse(..., { reportInput: true })"
+ },
+ {
+  "id": "object-require-one-of",
+  "api": "z.object(shape).requireOneOf(keys, params?) (classic); z.requireOneOf(keys, params?) check (mini)",
+  "category": "object",
+  "summary": "Object-level check that at least one of the listed (optional) keys is present and not undefined.",
+  "behavior": [
+   "z.object({ email: z.string().optional(), phone: z.string().optional() }).requireOneOf(['email','phone'])",
+   "{ email: 'a@b.c' } passes; { phone: '1' } passes; both present passes",
+   "{} fails with one issue: code 'custom', path [], message 'At least one of \"email\", \"phone\" is required'",
+   "keys argument is type-checked against keyof the shape",
+   "mini: z.object({...}).check(z.requireOneOf(['email','phone']))"
+  ],
+  "edge_cases": [
+   "a key present with value undefined counts as absent",
+   "null counts as present",
+   "when a field itself fails validation the object issue is still reported alongside it (check runs only if parsing produced a value; follow normal abort semantics)",
+   "single-key list behaves like making that key required at the object level",
+   "empty keys array throws at schema definition"
+  ],
+  "mini": "z.object({ a: z.optional(z.string()), b: z.optional(z.string()) }).check(z.requireOneOf(['a','b']))"
+ },
+ {
+  "id": "number-max-decimals",
+  "api": "z.number().maxDecimals(n, params?) (classic); z.maxDecimals(n, params?) check (mini)",
+  "category": "number",
+  "summary": "Number check limiting digits after the decimal point, avoiding the float pitfalls of multipleOf(0.01).",
+  "behavior": [
+   "z.number().maxDecimals(2).parse(1.23) passes; 1.234 fails",
+   "failure issue: code 'custom', path [], params { maxDecimals: 2 }, message 'Number must have at most 2 decimal places'",
+   "integers always pass",
+   "0.1 + 0.2 (0.30000000000000004) fails maxDecimals(2) while 0.3 passes",
+   "mini: z.number().check(z.maxDecimals(2))"
+  ],
+  "edge_cases": [
+   "exponent notation values (1e-7) are counted correctly (7 decimals)",
+   "maxDecimals(0) behaves like an integer check",
+   "negative numbers handled the same as positive",
+   "negative or non-integer n throws at definition"
+  ],
+  "mini": "z.number().check(z.maxDecimals(2))"
+ },
+ {
+  "id": "one-or-many",
+  "api": "z.oneOrMany(schema, params?) (classic and mini)",
+  "category": "other",
+  "summary": "Combinator accepting a single T or an array of T and always outputting T[].",
+  "behavior": [
+   "z.oneOrMany(z.string()).parse('a') returns ['a']",
+   "parse(['a','b']) returns ['a','b']",
+   "z.input type is T | T[]; z.output type is T[]",
+   "element issues inside an array keep their index path ([1]); a single bad value reports at path []",
+   "mini exposes the same function"
+  ],
+  "edge_cases": [
+   "empty array passes and returns []",
+   "when T itself is an array schema, arrays are treated as the single-value case only if they parse as T (single checked first)",
+   "non-matching input reports one invalid_union-free issue from the element schema, not a union error",
+   "works with async element schemas via parseAsync"
+  ],
+  "mini": "z.oneOrMany(z.string())"
+ },
+ {
+  "id": "number-clamp",
+  "api": "z.number().clamp(min, max) (classic); z.clamp(min, max) overwrite check (mini); also for z.bigint()",
+  "category": "number",
+  "summary": "Overwrite that coerces out-of-range numbers into [min, max] instead of rejecting them.",
+  "behavior": [
+   "z.number().clamp(0, 10).parse(15) returns 10; parse(-3) returns 0; parse(5) returns 5",
+   "output type stays number; later .max(10) passes after clamp",
+   "z.bigint().clamp(0n, 10n) works the same for bigints",
+   "mini: z.number().check(z.clamp(0, 10))"
+  ],
+  "edge_cases": [
+   "min > max throws at schema definition",
+   "NaN still fails the base number check before clamping",
+   "-0 is returned as-is when in range",
+   "checks declared before clamp see the unclamped value"
+  ],
+  "mini": "z.number().check(z.clamp(0, 10))"
+ }
+]

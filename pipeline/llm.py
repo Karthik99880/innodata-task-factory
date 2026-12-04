@@ -7,6 +7,8 @@ def ask(prompt: str, *, model: str = "sonnet", schema: dict | None = None, cwd: 
         tools: str = "", max_turns: int = 1, timeout: int = 900) -> str | dict:
     """Send one prompt; return text, or the parsed object when `schema` is given."""
     cmd = ["claude", "-p", "--output-format", "json", "--model", model, "--max-turns", str(max_turns), "--tools", tools]
+    if tools:
+        cmd += ["--allowedTools", tools]
     if schema:
         cmd += ["--json-schema", json.dumps(schema)]
     proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",

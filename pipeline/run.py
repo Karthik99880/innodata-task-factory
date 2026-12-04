@@ -6,6 +6,7 @@ import argparse
 import subprocess
 from pathlib import Path
 
+from pipeline.generate import generate
 from pipeline.propose import propose
 from pipeline.snapshot import snapshot
 
@@ -23,10 +24,6 @@ def checkout(work: Path) -> Path:
                     ["git", "fetch", "-q", "--depth", "1", "origin", BASE_COMMIT], ["git", "checkout", "-q", "FETCH_HEAD"]):
             subprocess.run(cmd, cwd=repo, check=True)
     return repo
-
-
-def generate(work: Path) -> None:
-    raise NotImplementedError("step 4: patch + feature tests + instruction.md in the golden format")
 
 
 STAGES = {"snapshot": snapshot, "propose": propose, "generate": generate}
