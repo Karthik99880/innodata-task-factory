@@ -21,10 +21,10 @@ docker build -t zod-base:4.6.7 docker/zod-base
 
 ## Validate a task
 ```
+.venv/bin/python scripts/derive_lists.py tasks/<task>
 .venv/bin/harbor run -p tasks/<task> -a nop -k 1 -o runs/<task>-nop --no-delete -y
 .venv/bin/harbor run -p tasks/<task> -a oracle -k 1 -o runs/<task>-oracle --no-delete -y
-.venv/bin/python scripts/derive_lists.py tasks/<task>
 ```
-nop must score 0.0 and oracle 1.0. `derive_lists.py` rebuilds `tests/fail_to_pass.json` and `tests/pass_to_pass.json`.
+`derive_lists.py` fills `tests/fail_to_pass.json` and `tests/pass_to_pass.json`, which generate leaves empty. Run it first, because the grader scores 0 while the f2p list is empty. nop must then score 0.0 and oracle 1.0.
 
 See `TASK_FORMAT.md` for the task folder contract and `PLAN.md` for the schedule.
