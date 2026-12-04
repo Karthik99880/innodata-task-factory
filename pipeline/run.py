@@ -6,6 +6,7 @@ import argparse
 import subprocess
 from pathlib import Path
 
+from pipeline.propose import propose
 from pipeline.snapshot import snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,10 +23,6 @@ def checkout(work: Path) -> Path:
                     ["git", "fetch", "-q", "--depth", "1", "origin", BASE_COMMIT], ["git", "checkout", "-q", "FETCH_HEAD"]):
             subprocess.run(cmd, cwd=repo, check=True)
     return repo
-
-
-def propose(work: Path) -> None:
-    raise NotImplementedError("step 3: ~12 grounded ideas, drop existing-upstream, pick 5 most distinct")
 
 
 def generate(work: Path) -> None:
