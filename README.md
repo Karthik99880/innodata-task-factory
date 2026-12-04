@@ -16,14 +16,14 @@ docker build -t zod-base:4.6.7 docker/zod-base
 
 ## Generate tasks
 ```
-python -m pipeline.run --stages snapshot,propose,generate --work runs/<name>
+.venv/bin/python -m pipeline.run --stages snapshot,propose,generate --work runs/<name>
 ```
 
 ## Validate a task
 ```
 .venv/bin/harbor run -p tasks/<task> -a nop -k 1 -o runs/<task>-nop --no-delete -y
 .venv/bin/harbor run -p tasks/<task> -a oracle -k 1 -o runs/<task>-oracle --no-delete -y
-python scripts/derive_lists.py tasks/<task>
+.venv/bin/python scripts/derive_lists.py tasks/<task>
 ```
 nop must score 0.0 and oracle 1.0. `derive_lists.py` rebuilds `tests/fail_to_pass.json` and `tests/pass_to_pass.json`.
 
