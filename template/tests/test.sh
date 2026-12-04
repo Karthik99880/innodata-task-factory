@@ -43,7 +43,7 @@ echo "vitest exit code: $?" >> "$LOGS/vitest-redos.log"
 node -e 'const fs = require("fs"), [a, b] = process.argv.slice(1);
 if (fs.existsSync(a) && fs.existsSync(b)) {
   const r = JSON.parse(fs.readFileSync(a)), s = JSON.parse(fs.readFileSync(b));
-  for (const k of ["tests", "modules", "unhandledErrors"]) r[k].push(...s[k]);
+  for (const k of ["tests", "modules"]) r[k].push(...s[k]);
   fs.writeFileSync(a, JSON.stringify(r));
 }' "$LOGS/results.json" "$LOGS/results-redos.json"
 

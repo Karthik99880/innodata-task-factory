@@ -67,7 +67,7 @@ Verifier mode is `shared`. `harbor lint` flags this (`shared-verifier`). Separat
 
 ## Evidence (evidence/golden-zod-semver)
 
-Re-run in Docker on the hardened verifier and pinned lockfile (cold build, Harbor 0.25.0). With 2 CPUs the oracle still scores 1.0, but `redos.test.ts` took 35 s of its 60 s timeout, and on a loaded 10-core machine it timed out once. So test.sh now runs it alone, after the main run (`vitest-redos.log`), and merges its results into `results.json`.
+Re-run in Docker on the hardened verifier and pinned lockfile (cold build, Harbor 0.25.0). With 2 CPUs the oracle still scores 1.0, but `redos.test.ts` took 35 s of its 60 s timeout, and on a loaded 10-core machine it timed out once. So test.sh now runs it alone, after the main run (`vitest-redos.log`), and merges its tests and modules into `results.json`. Its unhandled errors are not merged: vitest typechecks the whole project in that pass, so a partial solution's feature type errors would show up there and wrongly zero its score. A real redos failure still zeroes it through the missing or failed redos p2p IDs.
 
 | run | agent | reward | f2p | p2p failed |
 |---|---|---|---|---|
