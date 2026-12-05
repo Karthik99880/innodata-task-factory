@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 CODEX_MODEL = "gpt-6.1-terra"
@@ -24,8 +25,20 @@ def strict(s: dict) -> dict:
 
 
 def run(cmd: list, prompt: str, cwd: str | None, timeout: int) -> subprocess.CompletedProcess:
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                          cwd=cwd, timeout=timeout)
+    # Wait for the CLI to exit, not for EOF: its hooks can leave background processes holding the pipes open.
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd)
+    chunks: dict = {p.stdout: [], p.stderr: []}
+    readers = [threading.Thread(target=lambda s=s: chunks[s].extend(iter(lambda: s.read(65536), b"")), daemon=True)
+               for s in chunks]
+    for t in readers:
+        t.start()
+    p.stdin.write(prompt.encode("utf-8"))
+    p.stdin.close()
+    code = p.wait(timeout=timeout)
+    for t in readers:
+        t.join(5)
+    text = {s: b"".join(c).decode("utf-8", "replace") for s, c in chunks.items()}
+    proc = subprocess.CompletedProcess(cmd, code, text[p.stdout], text[p.stderr])
     if proc.returncode != 0:
         raise RuntimeError(f"{cmd[0]} exited {proc.returncode}: {(proc.stderr + proc.stdout)[-2000:]}")
     return proc

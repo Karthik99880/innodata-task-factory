@@ -1,0 +1,57 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..706327d 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1584,6 +1584,8 @@ export interface ZodObject<
+   "~standard": ZodStandardSchemaWithJSON<this>;
+   shape: Shape;
+ 
++  requireOneOf(keys: readonly (keyof Shape & string)[], params?: string | { error?: string; message?: string }): this;
++
+   keyof(): ZodEnum<util.ToEnum<keyof Shape & string>>;
+   /** Define a schema to validate all unrecognized keys. This overrides the existing strict/loose behavior. */
+   catchall<T extends core.SomeType>(schema: T): ZodObject<Shape, core.$catchall<T>>;
+@@ -1682,6 +1684,9 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     util.installLazyProp(inst, "shape", (self) => self._zod.def.shape, false);
+   },
+   {
++    requireOneOf(keys, params) {
++      return this.check(core._requireOneOf(keys, params));
++    },
+     keyof() {
+       return _enum(Object.keys(this._zod.def.shape));
+     },
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 962a04b..1d19969 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1731,6 +1731,19 @@ export function _superRefine<T>(
+ }
+ 
+ // @__NO_SIDE_EFFECTS__
++export function _requireOneOf(keys: readonly string[], params?: string | { error?: string; message?: string }): checks.$ZodCheck<object> {
++  if (!keys.length) throw new Error("At least one key is required");
++  const selected = [...keys];
++  const message = typeof params === "string" ? params : params?.error ?? params?.message;
++  const error = message ?? `At least one of ${selected.map((key) => `"${key}"`).join(", ")} is required`;
++  return _check<object>((payload) => {
++    for (const key of selected) {
++      if ((payload.value as Record<string, unknown>)[key] != null) return;
++    }
++    payload.issues.push({ code: "custom", input: payload.value, message: error });
++  });
++}
++
+ export function _check<O = unknown>(fn: schemas.CheckFn<O>, params?: string | $ZodCustomParams): checks.$ZodCheck<O> {
+   const ch = new checks.$ZodCheck({
+     check: "custom",
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index a0353f7..ea0016b 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -1,4 +1,5 @@
+ export {
++  _requireOneOf as requireOneOf,
+   _lt as lt,
+   _lte as lte,
+   _lte as maximum,

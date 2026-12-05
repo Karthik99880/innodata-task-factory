@@ -1,0 +1,57 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..c19ccbe 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1093,6 +1093,10 @@ export function currencyCode(_params?: string | core.$ZodStringFormatParams): Zo
+   return core._stringFormat(ZodCustomStringFormat, "currency_code", regexes.currencyCode, _params) as any;
+ }
+ 
++export function semver(_params?: string | core.$ZodStringFormatParams): ZodCustomStringFormat<"semver"> {
++  return core._stringFormat(ZodCustomStringFormat, "semver", regexes.semver, _params) as any;
++}
++
+ export function hash<Alg extends util.HashAlgorithm, Enc extends util.HashEncoding = "hex">(
+   alg: Alg,
+   params?: {
+diff --git a/packages/zod/src/v4/core/regexes.ts b/packages/zod/src/v4/core/regexes.ts
+index 3c96318..549efd6 100644
+--- a/packages/zod/src/v4/core/regexes.ts
++++ b/packages/zod/src/v4/core/regexes.ts
+@@ -176,6 +176,10 @@ export const lowercase: RegExp = /^[^A-Z]*$/;
+ // regex for string with no lowercase letters
+ export const uppercase: RegExp = /^[^a-z]*$/;
+ 
++// Semantic Versioning 2.0.0, adapted from https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string
++export const semver: RegExp =
++  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]*(?:\.[0-9a-zA-Z-]+)*)?$/;
++
+ // regex for hexadecimal strings (any length)
+ export const hex: RegExp = /^[0-9a-fA-F]*$/;
+ 
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 2991ecb..9794a3e 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -5223,4 +5223,5 @@ export type $ZodStringFormatTypes =
+   | $ZodCustomStringFormat<"hex">
+   | $ZodCustomStringFormat<util.HashFormat>
+   | $ZodCustomStringFormat<"hostname">
+-  | $ZodCustomStringFormat<"currency_code">;
++  | $ZodCustomStringFormat<"currency_code">
++  | $ZodCustomStringFormat<"semver">;
+diff --git a/packages/zod/src/v4/mini/schemas.ts b/packages/zod/src/v4/mini/schemas.ts
+index 00ce2bc..3728b56 100644
+--- a/packages/zod/src/v4/mini/schemas.ts
++++ b/packages/zod/src/v4/mini/schemas.ts
+@@ -579,6 +579,11 @@ export function currencyCode(
+   return core._stringFormat(ZodMiniCustomStringFormat, "currency_code", regexes.currencyCode, _params) as any;
+ }
+ 
++// @__NO_SIDE_EFFECTS__
++export function semver(_params?: string | core.$ZodStringFormatParams): ZodMiniCustomStringFormat<"semver"> {
++  return core._stringFormat(ZodMiniCustomStringFormat, "semver", regexes.semver, _params) as any;
++}
++
+ // @__NO_SIDE_EFFECTS__
+ export function hash<Alg extends util.HashAlgorithm, Enc extends util.HashEncoding = "hex">(
+   alg: Alg,
