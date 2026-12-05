@@ -1,0 +1,134 @@
+<title>Task Factory Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an evidence page for hackathon judges and the team
+   IDEA a lab poster: one result band, then the measurements behind it
+   PICTURE a score strip per task on one 0 to 1 scale: no answer, one-bug mutant, reference solution
+   COLOUR oxford blue band, white panels, magenta for the mutant result, quiet greys
+   TYPE Red Hat Display 700 + Red Hat Text
+   LAYOUT laptop: title band with key figures, strips full width beneath; phone: stacked, strips first after title */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--band:light-dark(#0b1f4b,#0b1f4b);--ink:light-dark(#0e1a33,#e6ebf5);--soft:light-dark(#5a6479,#9aa6bf);--rule:light-dark(#dde2ec,#1e2b4d);--panel:light-dark(#f4f6fa,#0d1a3a);--blue:light-dark(#2a4fd6,#7d9bff);--mag:#e0115f;--grey:light-dark(#aab2c3,#4a5675)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.top h1{font-size:clamp(30px,4.2vw,48px);font-weight:700;max-width:22ch}
+.top p{color:#c9d3ee;max-width:62ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:28px}
+.fg{border-top:1px solid #34497f;padding-top:10px}
+.fg b{display:block;font:700 clamp(26px,3vw,34px)/1 "Red Hat Display",sans-serif;white-space:nowrap}
+.fg span{color:#c9d3ee;font-size:14px}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin-bottom:6px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.strips{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row .nm b{display:block;font-weight:600}
+.row .nm span{color:var(--soft);font-size:14px}
+.track{position:relative;height:34px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--rule)}
+.dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot.n{background:var(--grey)}.dot.o{background:var(--blue)}.dot.m{background:var(--mag);width:20px;height:20px;box-shadow:0 0 0 3px var(--bg)}
+.gap{position:absolute;top:50%;height:6px;transform:translateY(-50%);background:color-mix(in srgb,var(--mag) 30%,transparent)}
+.val{font:700 20px "Red Hat Display",sans-serif;color:var(--mag);text-align:right;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:14px;font-size:13px;color:var(--soft);padding-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.st{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.st b{display:block;font-weight:600;margin-bottom:4px}
+.st span{font-size:14px;color:var(--soft)}
+.st.gate{border-color:var(--blue)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.bar{margin:14px 0}
+.bar .lb{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar .lb em{font-style:normal;color:var(--mag);font-weight:600;white-space:nowrap}
+.bt{position:relative;height:14px;background:var(--panel);border-radius:3px;margin-top:6px}
+.bt .fill{position:absolute;left:0;top:0;bottom:0;background:var(--grey);border-radius:3px}
+.bt .over{position:absolute;top:0;bottom:0;background:var(--mag)}
+.bt .cap{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:14px;overflow-x:auto}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:minmax(0,1fr) 4em}.row .nm,.axis>span:first-child{grid-column:1/-1}.track,.axis>div{grid-column:1}.row .val{grid-column:2;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <h1>Five generated zod tasks: 0 for nothing, 1 when correct, partial credit for one bug</h1>
+  <p>Innodata AI Hackathon, Track 1. The pipeline indexes zod v4.6.7, proposes features, writes each task's instruction and hidden tests, solves it, repairs regressions and packages Harbor 0.25 tasks. Every number below comes from Docker runs with Harbor, the way judges grade.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Each task tells a near miss apart from a correct solution</h2>
+  <p class="lede">Every task was graded three ways in Docker: with no change (nop), with a reference solution that has one realistic bug planted by hand (mutant), and with the reference solution (oracle). A mutant must score strictly between 0 and 1. It must break no regression test, or it would score 0.</p>
+  <div class="key"><span><i style="background:var(--grey)"></i>no answer (nop)</span><span><i style="background:var(--mag)"></i>one planted bug (mutant)</span><span><i style="background:var(--blue)"></i>reference solution (oracle)</span></div>
+  <div class="strips" id="strips"></div>
+  <div class="axis"><span></span><div><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div><span></span></div>
+  <p class="note">Reward = share of fail-to-pass tests passed, and 0 if any of the 5,629 pass-to-pass tests fails. All 5 mutants kept every pass-to-pass test green. The hand-written golden task's mutant scored 0.8 on the same verifier.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How a feature becomes a task</h2>
+  <p class="lede">Two separate agents: one writes the exam without seeing a solution, the other solves it without editing the tests. The pipeline runs every test itself and only packages a fully clean result.</p>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Two features were rejected for bundle size</h2>
+    <p class="lede">Both need code in zod's core parse path, which every bundle includes. The verifier restores zod's tests, so the gzip budgets in <code>bundle-size.test.ts</code> cannot move. A correct solution would still fail, so the pipeline refused to ship them.</p>
+    <div id="bars"></div>
+  </div>
+  <div>
+    <h2>What the audit caught</h2>
+    <p class="lede">The audit checks that each test follows from the instruction, not from one particular solution.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Problem</th><th>Fix</th></tr></thead><tbody id="audit"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>All tasks</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Feature</th><th>f2p</th><th>p2p</th><th>nop</th><th>oracle</th><th>mutant</th><th>Planted bug</th><th>Repairs</th></tr></thead><tbody id="tasks"></tbody></table></div>
+  <h3 style="margin-top:28px;font-size:20px">Reproduce</h3>
+<pre>git clone -b main https://github.com/Karthik99880/innodata-task-factory.git && cd innodata-task-factory
+python3 -m venv .venv && .venv/bin/pip install 'harbor==0.25.*'
+docker build -t zod-base:4.6.7 docker/zod-base
+bash scripts/validate_all.sh        # lists, nop and oracle for every task
+bash scripts/validate_mutants.sh    # oracle with each evidence/mutants/&lt;task&gt;.patch</pre>
+  <p class="note">Generated with Codex (gpt-6.1-terra) on Windows; validated in Docker on macOS. Repository commit 331f9b1.</p>
+</div></section>
+
+<script>
+{
+const T=[
+ {id:"semver",f:"z.semver() string format",f2p:48,m:.875,bug:"Build metadata accepts an empty identifier (1.2.3+)",r:0},
+ {id:"object-require-one-of",f:".requireOneOf(keys): at least one key present",f2p:48,m:.917,bug:"A key set to null counts as absent",r:0},
+ {id:"number-max-decimals",f:".maxDecimals(n) on numbers",f2p:48,m:.875,bug:"Exponent ignored, so 1e-7 has 0 decimals",r:0},
+ {id:"one-or-many",f:"z.oneOrMany(schema): value or array, always an array",f2p:52,m:.731,bug:"Element issue paths off by one",r:2},
+ {id:"number-clamp",f:".clamp(min, max) moves values into range",f2p:48,m:.917,bug:"Equal bounds such as clamp(5, 5) rejected",r:0}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lo=Math.min(...T.map(t=>t.m)),hi=Math.max(...T.map(t=>t.m));
+document.getElementById("figs").innerHTML=[["5","tasks pass nop 0.0 and oracle 1.0"],["48–52","hidden feature tests each"],["5,629","regression tests kept green"],[lo.toFixed(2)+"–"+hi.toFixed(2),"mutant rewards"],["2 of 7","features rejected"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("strips").innerHTML=T.map(t=>`<div class="row"><div class="nm"><b>${esc(t.id)}</b><span>${esc(t.bug)}</span></div><div class="track"><div class="gap" style="left:${t.m*100}%;right:0"></div><div class="dot n" style="left:0%"></div><div class="dot o" style="left:100%"></div><div class="dot m" style="left:${t.m*100}%"></div></div><div class="val">${t.m.toFixed(3)}</div></div>`).join("");
+const F=[["Snapshot","Index zod's API, methods, tests, docs and branches"],["Propose","12 ideas, existing features dropped, diverse pick"],["Curate","A human picks features.json"],["Spec and tests","Read-only agent writes instruction.md and hidden tests"],["Must fail","Tests must fail on plain zod",1],["Solve","A second agent implements in a sandboxed workspace"],["Full suite","8,400 tests plus type errors and bundle budgets; up to 2 repair rounds",1],["Package","Only a clean result becomes tasks/<id>"],["Docker","derive lists, nop 0.0, oracle 1.0, mutants",1]];
+document.getElementById("flow").innerHTML=F.map(([b,s,g],i)=>`<div class="st${g?" gate":""}"><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+const B=[["max-issues · zod-mini-object",4809,4682],["max-issues · zod-mini-string",3545,3466],["max-issues · zod-mini-boolean",3148,3062],["redact · zod-mini-boolean, after 3 measured rounds",3065,3062]];
+const top=Math.max(...B.map(b=>b[1]));
+document.getElementById("bars").innerHTML=B.map(([n,a,b])=>`<div class="bar"><div class="lb"><span>${esc(n)}</span><em>+${a-b} bytes</em></div><div class="bt"><div class="fill" style="width:${b/top*100}%"></div><div class="over" style="left:${b/top*100}%;width:${Math.max((a-b)/top*100,.6)}%"></div><div class="cap" style="left:${b/top*100}%"></div></div></div>`).join("")+`<p class="note">Grey is the budget, magenta the overrun, in gzipped bytes. The line marks the budget.</p>`;
+const A=[["object-require-one-of","A test expected .pick() to work after the new check; zod forbids .pick() on refined objects","Removed the over-specified assertion"],["redact","Tests used Object.hasOwn, which the typecheck lib lacks","Rewrote as \"input\" in issue; spec rule added"],["one-or-many","5 type errors: new schema kind missing from exhaustive switches","2 repair rounds fixed memoizer.ts and visit.ts"],["max-issues","Feature-only agent could not run tests in its sandbox","Pipeline now runs every test outside the sandbox"]];
+document.getElementById("audit").innerHTML=A.map(([t,p,f])=>`<tr><td data-l="Task"><b>${esc(t)}</b></td><td data-l="Problem">${esc(p)}</td><td data-l="Fix">${esc(f)}</td></tr>`).join("");
+document.getElementById("tasks").innerHTML=T.map(t=>`<tr><td data-l="Task"><b>${esc(t.id)}</b></td><td data-l="Feature">${esc(t.f)}</td><td data-l="f2p" class="n">${t.f2p}</td><td data-l="p2p" class="n">5,629</td><td data-l="nop" class="n">0.0</td><td data-l="oracle" class="n">1.0</td><td data-l="mutant" class="n">${t.m.toFixed(3)}</td><td data-l="Planted bug">${esc(t.bug)}</td><td data-l="Repairs" class="n">${t.r}</td></tr>`).join("");
+}
+</script>
