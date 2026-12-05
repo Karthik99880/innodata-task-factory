@@ -15,6 +15,9 @@ PNPM = "npx -y pnpm@10.34.9"
 ENV = {"CI": "true", "npm_config_package_manager_strict": "false", "HUSKY": "0"}
 SOURCE = ["packages/zod/src", "packages/mini/src", ":(glob,exclude)packages/*/src/**/tests/**"]
 PROJECTS = "--project zod --project compile-mode --project @zod/mini"
+VITEST = "node node_modules/vitest/vitest.mjs"
+ZSHY = "node ../../node_modules/zshy/dist/index.cjs --project tsconfig.build.json"
+REBUILD = f"(cd packages/zod && {ZSHY} && node ../../scripts/write-stub-package-jsons.ts) && (cd packages/mini && {ZSHY})"
 
 SPEC = {
     "type": "object",
@@ -85,6 +88,21 @@ in your final message instead of editing it.
 """
 
 
+REPAIR_PROMPT = """Your implementation of the feature below passes its own tests but breaks existing zod tests. Fix the
+source under packages/zod/src and packages/mini/src so they pass again while the feature tests keep passing. Do not
+edit any test file. Vitest cannot run inside this sandbox, so the failures and their output are given below.
+
+Feature:
+{instruction}
+
+Newly failing tests:
+{failures}
+
+Vitest output (truncated):
+{output}
+"""
+
+
 def sh(cmd: str, repo: Path) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, shell=True, cwd=repo, env=os.environ | ENV, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
@@ -108,8 +126,23 @@ def reset(repo: Path) -> None:
 
 
 def vitest(repo: Path, tests: dict) -> tuple[int, str]:
-    r = sh(f"{PNPM} --reporter=silent exec vitest run {PROJECTS} {' '.join(tests)}", repo)
+    r = sh(f"{VITEST} run {PROJECTS} {' '.join(tests)}", repo)
     return r.returncode, "\n".join(ln.strip() for ln in r.stdout.splitlines() if re.match(r"\s*(Test Files|Tests) ", ln))
+
+
+def regressions(repo: Path, baseline: set) -> tuple[list, str]:
+    sh(REBUILD, repo)
+    r = sh(f"{VITEST} run {PROJECTS} --project @zod/treeshaking", repo)
+    out = r.stdout + r.stderr
+    fails = sorted({ln[7:].strip() for ln in out.splitlines() if ln.startswith(" FAIL  ")} - baseline)
+    return fails, out[out.find("Failed Tests"):][:12000] if fails else ""
+
+
+def diff(repo: Path) -> str:
+    sh("git add -A -- " + " ".join(f'"{p}"' for p in SOURCE), repo)
+    patch = sh("git diff --cached -- " + " ".join(f'"{p}"' for p in SOURCE), repo).stdout
+    sh("git reset -q", repo)
+    return patch
 
 
 def write(files: dict, base: Path) -> None:
@@ -155,18 +188,30 @@ def build(feat: dict, repo: Path, out: Path, baseline: str) -> dict:
     if report["base_rc"] == 0:
         report["status"] = "tests pass without the feature"
         return report
-    report["agent"] = ask(IMPL_PROMPT.format(instruction=spec["instruction"], tests=" ".join(tests), pnpm=PNPM,
-                                             projects=PROJECTS, baseline=baseline),
-                          model="opus", cwd=str(repo), tools="Read,Edit,Write,Glob,Grep,Bash", max_turns=200,
-                          timeout=5400)
-    write(tests, repo)
-    report["after_rc"], report["after"] = vitest(repo, tests)
-    sh("git add -A -- " + " ".join(f'"{p}"' for p in SOURCE), repo)
-    patch = sh("git diff --cached -- " + " ".join(f'"{p}"' for p in SOURCE), repo).stdout
-    sh("git reset -q", repo)
-    (out / "solution.patch").write_text(patch, encoding="utf-8", newline="\n")
-    if report["after_rc"] or not patch:
-        report["status"] = "feature tests fail after the agent's solution"
+    saved = out / "solution.patch"
+    if saved.exists() and saved.stat().st_size:
+        sh(f'git apply --whitespace=nowarn "{saved.resolve()}"', repo)
+    else:
+        report["agent"] = ask(IMPL_PROMPT.format(instruction=spec["instruction"], tests=" ".join(tests), pnpm=PNPM,
+                                                 projects=PROJECTS, baseline=baseline),
+                              model="opus", cwd=str(repo), tools="Read,Edit,Write,Glob,Grep,Bash", max_turns=200,
+                              timeout=5400)
+    for attempt in range(3):
+        write(tests, repo)
+        report["after_rc"], report["after"] = vitest(repo, tests)
+        patch = diff(repo)
+        saved.write_text(patch, encoding="utf-8", newline="\n")
+        if report["after_rc"] or not patch:
+            report["status"] = "feature tests fail after the agent's solution"
+            return report
+        report["regressions"], output = regressions(repo, set(baseline.splitlines()))
+        if not report["regressions"] or attempt == 2:
+            break
+        report[f"repair{attempt + 1}"] = ask(REPAIR_PROMPT.format(
+            instruction=spec["instruction"], failures="\n".join(report["regressions"]), output=output),
+            cwd=str(repo), tools="Read,Edit,Write,Glob,Grep,Bash", timeout=3600)
+    if report["regressions"]:
+        report["status"] = "breaks existing tests: " + "; ".join(report["regressions"])[:600]
         return report
     report["status"], report["task"] = "packaged", str(package(feat, spec, tests, patch).relative_to(ROOT))
     return report
