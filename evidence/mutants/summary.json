@@ -2,26 +2,36 @@
  "semver": {
   "bug": "build metadata accepts an empty identifier, so 1.2.3+ passes",
   "feature_tests": "Test Files  4 failed | 2 passed (6); Tests  6 failed | 66 passed (72)",
-  "passed_fraction": 0.917
+  "passed_fraction": 0.917,
+  "docker_reward": 0.875,
+  "docker_p2p_failed": 0
  },
  "number-clamp": {
   "bug": "equal bounds such as clamp(5, 5) are rejected",
   "feature_tests": "Test Files  4 failed | 2 passed (6); Tests  4 failed | 68 passed (72)",
-  "passed_fraction": 0.944
+  "passed_fraction": 0.944,
+  "docker_reward": 0.917,
+  "docker_p2p_failed": 0
  },
  "number-max-decimals": {
   "bug": "the exponent is ignored, so 1e-7 counts as 0 decimal places",
   "feature_tests": "Test Files  4 failed | 2 passed (6); Tests  6 failed | 69 passed (75)",
-  "passed_fraction": 0.92
+  "passed_fraction": 0.92,
+  "docker_reward": 0.875,
+  "docker_p2p_failed": 0
  },
  "object-require-one-of": {
   "bug": "a key set to null is treated as absent",
   "feature_tests": "Test Files  4 failed | 2 passed (6); Tests  4 failed | 71 passed (75)",
-  "passed_fraction": 0.947
+  "passed_fraction": 0.947,
+  "docker_reward": 0.917,
+  "docker_p2p_failed": 0
  },
  "one-or-many": {
   "bug": "array element issues get an off-by-one path index",
   "feature_tests": "Test Files  4 failed | 2 passed (6); Tests  14 failed | 64 passed (78)",
-  "passed_fraction": 0.821
+  "passed_fraction": 0.821,
+  "docker_reward": 0.731,
+  "docker_p2p_failed": 0
  }
 }
