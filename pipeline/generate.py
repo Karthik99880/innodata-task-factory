@@ -52,6 +52,8 @@ Test rules:
 - Only test what the instruction states. zod/mini has no default locale (its messages are "Invalid input"), so test
   issue codes and fields there, not default messages.
 - No console.* (it throws), timers, network, randomness or snapshot files.
+- Use only long-established JS APIs in tests (no Object.hasOwn, Array.prototype.at, structuredClone): the typecheck
+  project's lib is older than the runtime.
 - Every test must fail on the base commit and pass with a correct implementation, under both the zod and compile-mode
   vitest projects.
 - Never require new locale keys (a parity test needs every locale to translate every en key) or regexes that can
