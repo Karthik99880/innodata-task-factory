@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 CODEX_MODEL = "gpt-6.1-terra"
-CODEX_EFFORT = "low"
+CODEX_EFFORT = {"read": "low", "write": "medium"}
 
 
 def strict(s: dict) -> dict:
@@ -33,10 +33,11 @@ def run(cmd: list, prompt: str, cwd: str | None, timeout: int) -> subprocess.Com
 
 def codex(prompt: str, schema: dict | None, cwd: str | None, tools: str, timeout: int) -> str | dict:
     exe = shutil.which("codex") or str(Path(os.environ.get("APPDATA", "")) / "npm" / "codex.cmd")
-    sandbox = "workspace-write" if any(t in tools for t in ("Edit", "Write", "Bash")) else "read-only"
+    writes = any(t in tools for t in ("Edit", "Write", "Bash"))
+    sandbox = "workspace-write" if writes else "read-only"
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "last.txt"
-        cmd = [exe, "exec", "-m", CODEX_MODEL, "-c", f"model_reasoning_effort={CODEX_EFFORT}", "--skip-git-repo-check",
+        cmd = [exe, "exec", "-m", CODEX_MODEL, "-c", f"model_reasoning_effort={CODEX_EFFORT['write' if writes else 'read']}", "--skip-git-repo-check",
                "--sandbox", sandbox, "-c", "sandbox_workspace_write.network_access=true", "-o", str(out)]
         if cwd:
             cmd += ["-C", str(Path(cwd).resolve())]

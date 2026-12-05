@@ -74,13 +74,13 @@ Rules:
 - Follow zod's existing patterns for similar checks, formats, methods and parse options in core, classic and mini.
 - No console output.
 
-Commands, from the repository root (`pnpm` is not on PATH, use `{pnpm}`):
-- Feature tests: {pnpm} --reporter=silent exec vitest run {projects} {tests}
-- Rebuild: (cd packages/zod && {pnpm} --reporter=silent exec zshy --project tsconfig.build.json && node ../../scripts/write-stub-package-jsons.ts) && (cd packages/mini && {pnpm} --reporter=silent exec zshy --project tsconfig.build.json)
-- Full run, once the feature tests pass: rebuild, then {pnpm} --reporter=silent exec vitest run {projects} --project @zod/treeshaking
+Commands, from the repository root. Use exactly these forms: npx and pnpm cannot reach their cache in this sandbox.
+- Feature tests: node node_modules/vitest/vitest.mjs run {projects} {tests}
+- Rebuild: (cd packages/zod && node ../../node_modules/zshy/dist/index.cjs --project tsconfig.build.json && node ../../scripts/write-stub-package-jsons.ts) && (cd packages/mini && node ../../node_modules/zshy/dist/index.cjs --project tsconfig.build.json)
+- Full run, once the feature tests pass: rebuild, then node node_modules/vitest/vitest.mjs run {projects} --project @zod/treeshaking
   Failures already present before your change: {baseline}
 
-Finish when the feature tests pass and the full run has no new failures. If a test contradicts the instruction, name it
+Keep going until the feature tests pass; if a command is refused, find another way. Finish when the feature tests pass and the full run has no new failures. If a test contradicts the instruction, name it
 in your final message instead of editing it.
 """
 
