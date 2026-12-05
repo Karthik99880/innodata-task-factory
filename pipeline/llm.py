@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 CODEX_MODEL = "gpt-6.1-terra"
+CODEX_EFFORT = "low"
 
 
 def strict(s: dict) -> dict:
@@ -35,8 +36,10 @@ def codex(prompt: str, schema: dict | None, cwd: str | None, tools: str, timeout
     sandbox = "workspace-write" if any(t in tools for t in ("Edit", "Write", "Bash")) else "read-only"
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "last.txt"
-        cmd = [exe, "exec", "-m", CODEX_MODEL, "--skip-git-repo-check", "--sandbox", sandbox,
-               "-c", "sandbox_workspace_write.network_access=true", "-o", str(out)]
+        cmd = [exe, "exec", "-m", CODEX_MODEL, "-c", f"model_reasoning_effort={CODEX_EFFORT}", "--skip-git-repo-check",
+               "--sandbox", sandbox, "-c", "sandbox_workspace_write.network_access=true", "-o", str(out)]
+        if cwd:
+            cmd += ["-C", str(Path(cwd).resolve())]
         if schema:
             (Path(tmp) / "schema.json").write_text(json.dumps(strict(schema)), encoding="utf-8")
             cmd += ["--output-schema", str(Path(tmp) / "schema.json")]
