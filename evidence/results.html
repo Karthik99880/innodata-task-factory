@@ -40,6 +40,19 @@ h2{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin-bottom:6px}
 .axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:14px;font-size:13px;color:var(--soft);padding-top:6px}
 .axis div{display:flex;justify-content:space-between}
 .note{font-size:14px;color:var(--soft);margin-top:12px}
+.status{display:inline-flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px;color:#c9d3ee}
+.status b{color:#fff;background:#e0115f;border-radius:4px;padding:2px 8px;font-weight:600}
+.row.ref{opacity:.6}.row.ref .dot.m{background:var(--soft)}.row.ref .val{color:var(--soft)}.row.ref .gap{background:color-mix(in srgb,var(--soft) 25%,transparent)}
+.people{display:grid;gap:12px}
+.pp{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.pp .av{width:2.6em;height:2.6em;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:700 15px "Red Hat Display",sans-serif}
+.pp b{display:block}.pp span{font-size:14px;color:var(--soft)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"";width:16px;height:16px;border-radius:4px;border:2px solid var(--grey);transform:translateY(3px)}
+.todo li.done::before{background:var(--blue);border-color:var(--blue)}
+.todo li.done span{color:var(--soft)}
+.todo li em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
 .st{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
 .st b{display:block;font-weight:600;margin-bottom:4px}
@@ -68,6 +81,7 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
   <h1>Five generated zod tasks: 0 for nothing, 1 when correct, partial credit for one bug</h1>
   <p>Innodata AI Hackathon, Track 1. The pipeline indexes zod v4.6.7, proposes features, writes each task's instruction and hidden tests, solves it, repairs regressions and packages Harbor 0.25 tasks. Every number below comes from Docker runs with Harbor, the way judges grade.</p>
   <div class="figs" id="figs"></div>
+  <div class="status"><b>Ready to submit</b><span>All Docker checks passed at commit 331f9b1</span><span>Deadline Sun 6 Dec, 11:55 PM IST</span></div>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -98,6 +112,19 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Team</h2>
+    <p class="lede">Who did what across the build.</p>
+    <div class="people" id="people"></div>
+  </div>
+  <div>
+    <h2>Left before the deadline</h2>
+    <p class="lede">The engineering is done. What remains is the submission itself.</p>
+    <ul class="todo" id="todo"></ul>
+  </div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>All tasks</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Feature</th><th>f2p</th><th>p2p</th><th>nop</th><th>oracle</th><th>mutant</th><th>Planted bug</th><th>Repairs</th></tr></thead><tbody id="tasks"></tbody></table></div>
@@ -121,13 +148,18 @@ const T=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lo=Math.min(...T.map(t=>t.m)),hi=Math.max(...T.map(t=>t.m));
 document.getElementById("figs").innerHTML=[["5","tasks pass nop 0.0 and oracle 1.0"],["48–52","hidden feature tests each"],["5,629","regression tests kept green"],[lo.toFixed(2)+"–"+hi.toFixed(2),"mutant rewards"],["2 of 7","features rejected"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
-document.getElementById("strips").innerHTML=T.map(t=>`<div class="row"><div class="nm"><b>${esc(t.id)}</b><span>${esc(t.bug)}</span></div><div class="track"><div class="gap" style="left:${t.m*100}%;right:0"></div><div class="dot n" style="left:0%"></div><div class="dot o" style="left:100%"></div><div class="dot m" style="left:${t.m*100}%"></div></div><div class="val">${t.m.toFixed(3)}</div></div>`).join("");
+const G={id:"golden-zod-semver (control)",bug:"Hand-written reference task; mutant accepts leading zeros",m:.8,ref:1};
+document.getElementById("strips").innerHTML=[...T,G].map(t=>`<div class="row${t.ref?" ref":""}"><div class="nm"><b>${esc(t.id)}</b><span>${esc(t.bug)}</span></div><div class="track"><div class="gap" style="left:${t.m*100}%;right:0"></div><div class="dot n" style="left:0%"></div><div class="dot o" style="left:100%"></div><div class="dot m" style="left:${t.m*100}%"></div></div><div class="val">${t.m.toFixed(3)}</div></div>`).join("");
 const F=[["Snapshot","Index zod's API, methods, tests, docs and branches"],["Propose","12 ideas, existing features dropped, diverse pick"],["Curate","A human picks features.json"],["Spec and tests","Read-only agent writes instruction.md and hidden tests"],["Must fail","Tests must fail on plain zod",1],["Solve","A second agent implements in a sandboxed workspace"],["Full suite","8,400 tests plus type errors and bundle budgets; up to 2 repair rounds",1],["Package","Only a clean result becomes tasks/<id>"],["Docker","derive lists, nop 0.0, oracle 1.0, mutants",1]];
 document.getElementById("flow").innerHTML=F.map(([b,s,g],i)=>`<div class="st${g?" gate":""}"><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 const B=[["max-issues · zod-mini-object",4809,4682],["max-issues · zod-mini-string",3545,3466],["max-issues · zod-mini-boolean",3148,3062],["redact · zod-mini-boolean, after 3 measured rounds",3065,3062]];
 const top=Math.max(...B.map(b=>b[1]));
 document.getElementById("bars").innerHTML=B.map(([n,a,b])=>`<div class="bar"><div class="lb"><span>${esc(n)}</span><em>+${a-b} bytes</em></div><div class="bt"><div class="fill" style="width:${b/top*100}%"></div><div class="over" style="left:${b/top*100}%;width:${Math.max((a-b)/top*100,.6)}%"></div><div class="cap" style="left:${b/top*100}%"></div></div></div>`).join("")+`<p class="note">Grey is the budget, magenta the overrun, in gzipped bytes. The line marks the budget.</p>`;
-const A=[["object-require-one-of","A test expected .pick() to work after the new check; zod forbids .pick() on refined objects","Removed the over-specified assertion"],["redact","Tests used Object.hasOwn, which the typecheck lib lacks","Rewrote as \"input\" in issue; spec rule added"],["one-or-many","5 type errors: new schema kind missing from exhaustive switches","2 repair rounds fixed memoizer.ts and visit.ts"],["max-issues","Feature-only agent could not run tests in its sandbox","Pipeline now runs every test outside the sandbox"]];
+const A=[["object-require-one-of","A test expected .pick() to work after the new check; zod forbids .pick() on refined objects","Removed the over-specified assertion"],["redact","Tests used Object.hasOwn, which the typecheck lib lacks","Rewrote as \"input\" in issue; spec rule added"],["one-or-many","5 type errors: new schema kind missing from exhaustive switches","2 repair rounds fixed memoizer.ts and visit.ts"],["all tasks","The solving agent's sandbox blocks esbuild, so it could not run vitest itself","The pipeline runs every test outside the sandbox and feeds failures back"]];
+const P=[["KB","Karthik B","Lead: feature choices, reviews, pipeline (snapshot, propose, generate, repair loop, mutants)"],["DK","Dheeraj Kumar","Environment and validation: pnpm-only zod image, pinned lockfile, verifier hardening, every Docker nop/oracle/mutant run"],["KV","Karthik Vallala","Deck and presentation"]];
+document.getElementById("people").innerHTML=P.map(([a,n,r])=>`<div class="pp"><div class="av">${a}</div><div><b>${esc(n)}</b><span>${esc(r)}</span></div></div>`).join("");
+const D=[["Five tasks generated and packaged",1,"done"],["Docker: nop 0.0 and oracle 1.0 on all six tasks",1,"Dheeraj"],["Docker: five mutants strictly between 0 and 1",1,"Dheeraj"],["README, results page, main branch updated",1,"done"],["Write-up",0,"Karthik B"],["Deck",0,"Karthik Vallala"],["Demo video",0,"Karthik B"],["Submit before 11:55 PM IST",0,"Karthik B"]];
+document.getElementById("todo").innerHTML=D.map(([t,d,w])=>`<li class="${d?"done":""}"><span>${esc(t)}</span><em>${esc(w)}</em></li>`).join("");
 document.getElementById("audit").innerHTML=A.map(([t,p,f])=>`<tr><td data-l="Task"><b>${esc(t)}</b></td><td data-l="Problem">${esc(p)}</td><td data-l="Fix">${esc(f)}</td></tr>`).join("");
 document.getElementById("tasks").innerHTML=T.map(t=>`<tr><td data-l="Task"><b>${esc(t.id)}</b></td><td data-l="Feature">${esc(t.f)}</td><td data-l="f2p" class="n">${t.f2p}</td><td data-l="p2p" class="n">5,629</td><td data-l="nop" class="n">0.0</td><td data-l="oracle" class="n">1.0</td><td data-l="mutant" class="n">${t.m.toFixed(3)}</td><td data-l="Planted bug">${esc(t.bug)}</td><td data-l="Repairs" class="n">${t.r}</td></tr>`).join("");
 }
