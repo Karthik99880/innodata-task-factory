@@ -1,0 +1,203 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..33aa339 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -351,7 +351,7 @@ export const ZodType: core.$constructor<ZodType> = /*@__PURE__*/ core.$construct
+       return core.globalRegistry.get(this as unknown as ZodType)?.description;
+     },
+     // No setter: `schema._def = x` throws, as it did when `_def` was a non-writable own property.
+-    get _def(): core.$ZodTypeDef {
++    get _def(): core.$ZodTypeDef<"one_or_many"> {
+       return (this as unknown as ZodType)._zod.def;
+     },
+   }
+@@ -1557,6 +1557,24 @@ export function array<T extends core.SomeType>(element: T, params?: string | cor
+   return core._array(ZodArray, element as any, params) as any;
+ }
+ 
++export interface ZodOneOrMany<T extends core.SomeType = core.$ZodType>
++  extends _ZodType<core.$ZodOneOrManyInternals<T>>, core.$ZodOneOrMany<T> {
++  "~standard": ZodStandardSchemaWithJSON<this>;
++}
++
++export const ZodOneOrMany: core.$constructor<ZodOneOrMany> = /*@__PURE__*/ core.$constructor(
++  "ZodOneOrMany",
++  (inst, def) => {
++    core.$ZodOneOrMany.init(inst, def);
++    ZodType.init(inst, def);
++  }
++);
++
++// @__NO_SIDE_EFFECTS__
++export function oneOrMany<T extends core.SomeType>(element: T, params?: string | core.$ZodOneOrManyParams): ZodOneOrMany<T> {
++  return new ZodOneOrMany({ type: "one_or_many", element: element as any, ...util.normalizeParams(params) }) as any;
++}
++
+ // .keyof
+ export function keyof<T extends ZodObject>(schema: T): ZodEnum<util.KeysEnum<T["_zod"]["output"]>> {
+   const shape = schema._zod.def.shape;
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 962a04b..c883c9f 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1218,6 +1218,8 @@ export function _array<T extends schemas.$ZodType>(
+ 
+ export type $ZodObjectParams = TypeParams<schemas.$ZodObject, "shape" | "catchall">;
+ 
++export type $ZodOneOrManyParams = TypeParams<schemas.$ZodOneOrMany, "element">;
++
+ // ZodUnion
+ export type $ZodUnionParams = TypeParams<schemas.$ZodUnion, "options">;
+ // @__NO_SIDE_EFFECTS__
+diff --git a/packages/zod/src/v4/core/memoizer.ts b/packages/zod/src/v4/core/memoizer.ts
+index c2145c0..7cd63ce 100644
+--- a/packages/zod/src/v4/core/memoizer.ts
++++ b/packages/zod/src/v4/core/memoizer.ts
+@@ -81,7 +81,7 @@ function isRecursive(inst: $ZodType, stack: Set<object>, resolve: boolean): Answ
+   };
+ 
+   const def = inst._zod.def as any;
+-  const kind = def.type as $ZodTypeDef["type"];
++  const kind = def.type as $ZodTypeDef<"one_or_many">["type"];
+   switch (kind) {
+     case "object": {
+       const raw = util.rawShape(def);
+@@ -91,6 +91,7 @@ function isRecursive(inst: $ZodType, stack: Set<object>, resolve: boolean): Answ
+       break;
+     }
+     case "array":
++    case "one_or_many":
+       check(def.element);
+       break;
+     case "tuple":
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 2991ecb..018d3ed 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -55,7 +55,7 @@ export type CheckFn<T> = (input: ParsePayload<T>) => util.MaybeAsync<void>;
+ 
+ /////////////////////////////   SCHEMAS   //////////////////////////////
+ 
+-export interface $ZodTypeDef {
++export interface $ZodTypeDef<ExtraType extends string = never> {
+   type:
+     | "string"
+     | "number"
+@@ -96,7 +96,8 @@ export interface $ZodTypeDef {
+     | "promise"
+     | "lazy"
+     | "function"
+-    | "custom";
++    | "custom"
++    | ExtraType;
+   error?: errors.$ZodErrorMap<never> | undefined;
+   checks?: checks.$ZodCheck<never>[];
+ }
+@@ -106,7 +107,7 @@ export interface _$ZodTypeInternals {
+   version: typeof version;
+ 
+   /** Schema definition. */
+-  def: $ZodTypeDef;
++  def: $ZodTypeDef<"one_or_many">;
+   // types: Types;
+ 
+   /** @internal Randomly generated ID for this schema. */
+@@ -1930,6 +1931,48 @@ export const $ZodArray: core.$constructor<$ZodArray> = /*@__PURE__*/ core.$const
+   capSize(inst, arraySize);
+ });
+ 
++export interface $ZodOneOrManyDef<T extends SomeType = $ZodType> extends $ZodTypeDef<"one_or_many"> {
++  type: "one_or_many";
++  element: T;
++}
++
++export interface $ZodOneOrManyInternals<T extends SomeType = $ZodType> extends _$ZodTypeInternals {
++  def: $ZodOneOrManyDef<T>;
++  input: core.input<T> | core.input<T>[];
++  output: core.output<T>[];
++}
++
++export interface $ZodOneOrMany<T extends SomeType = $ZodType> extends $ZodType<any, any, $ZodOneOrManyInternals<T>> {}
++
++export const $ZodOneOrMany: core.$constructor<$ZodOneOrMany> = /*@__PURE__*/ core.$constructor(
++  "$ZodOneOrMany",
++  (inst, def) => {
++    $ZodType.init(inst, def);
++    util.defineLazyInternal(inst, "optin", () => def.element._zod.optin);
++    inst._zod.parse = (payload, ctx) => {
++      const input = payload.value;
++      const single = def.element._zod.run({ value: input, issues: [] }, ctx);
++      const select = (result: ParsePayload): util.MaybeAsync<ParsePayload> => {
++        if (!result.issues.length) {
++          payload.value = [result.value];
++          return payload;
++        }
++        if (!Array.isArray(input)) return result;
++        const results = Array.from(input, (value) => def.element._zod.run({ value, issues: [] }, ctx));
++        const finish = (items: ParsePayload[]) => {
++          payload.value = items.map((item) => item.value);
++          for (let i = 0; i < items.length; i++) {
++            payload.issues.push(...util.prefixIssues(i, items[i].issues));
++          }
++          return payload;
++        };
++        return results.some((item) => item instanceof Promise) ? Promise.all(results).then(finish) : finish(results as ParsePayload[]);
++      };
++      return single instanceof Promise ? single.then(select) : select(single);
++    };
++  }
++);
++
+ //////////////////////////////////////////
+ //////////////////////////////////////////
+ //////////                      //////////
+diff --git a/packages/zod/src/v4/core/visit.ts b/packages/zod/src/v4/core/visit.ts
+index 44e889a..0a66491 100644
+--- a/packages/zod/src/v4/core/visit.ts
++++ b/packages/zod/src/v4/core/visit.ts
+@@ -7,7 +7,7 @@ const RESOLVING: unique symbol = Symbol("z.visit/resolving");
+ type Resolving = typeof RESOLVING;
+ 
+ type AnyZod = schemas.$ZodType;
+-type Kind = schemas.$ZodTypeDef["type"];
++type Kind = schemas.$ZodTypeDef<"one_or_many">["type"];
+ 
+ /** The concrete schema class for a `def.type`, or `$ZodType` for kinds with no dedicated class. */
+ type SchemaOfKind<K extends Kind> = [Extract<schemas.$ZodTypes, { _zod: { def: { type: K } } }>] extends [never]
+@@ -77,7 +77,8 @@ export function visit(schema: schemas.SomeType, fnOrHandlers: VisitFn | VisitHan
+         }
+         return changed ? clone(s, { ...def, shape: newShape, catchall: newCatchall }) : s;
+       }
+-      case "array": {
++      case "array":
++      case "one_or_many": {
+         const mapped = run(def.element);
+         return mapped === def.element ? s : clone(s, { ...def, element: mapped });
+       }
+diff --git a/packages/zod/src/v4/mini/schemas.ts b/packages/zod/src/v4/mini/schemas.ts
+index 00ce2bc..8fec241 100644
+--- a/packages/zod/src/v4/mini/schemas.ts
++++ b/packages/zod/src/v4/mini/schemas.ts
+@@ -894,6 +894,22 @@ export function array<T extends SomeType>(element: SomeType, params?: any): ZodM
+   }) as any;
+ }
+ 
++export interface ZodMiniOneOrMany<T extends SomeType = core.$ZodType>
++  extends _ZodMiniType<core.$ZodOneOrManyInternals<T>>, core.$ZodOneOrMany<T> {}
++
++export const ZodMiniOneOrMany: core.$constructor<ZodMiniOneOrMany> = /*@__PURE__*/ core.$constructor(
++  "ZodMiniOneOrMany",
++  (inst, def) => {
++    core.$ZodOneOrMany.init(inst, def);
++    ZodMiniType.init(inst, def);
++  }
++);
++
++// @__NO_SIDE_EFFECTS__
++export function oneOrMany<T extends SomeType>(element: T, params?: string | core.$ZodOneOrManyParams): ZodMiniOneOrMany<T> {
++  return new ZodMiniOneOrMany({ type: "one_or_many", element: element as any, ...util.normalizeParams(params) }) as any;
++}
++
+ // .keyof
+ // @__NO_SIDE_EFFECTS__
+ export function keyof<T extends ZodMiniObject>(schema: T): ZodMiniEnum<util.KeysEnum<T["shape"]>> {

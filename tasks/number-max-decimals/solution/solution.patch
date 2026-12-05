@@ -1,0 +1,69 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..b353a51 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1126,6 +1126,7 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   negative(params?: string | core.$ZodCheckLessThanParams): this;
+   nonpositive(params?: string | core.$ZodCheckLessThanParams): this;
+   multipleOf(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
++  maxDecimals(value: number, params?: core.$ZodCheckMaxDecimalsParams): this;
+   /** @deprecated Use `.multipleOf()` instead. */
+   step(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
+ 
+@@ -1209,6 +1210,11 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+       multipleOf(value, params) {
+         return this.check(checks.multipleOf(value, params));
+       },
++      maxDecimals(value, params) {
++        const message = `Number must have at most ${value} decimal places`;
++        const options = typeof params === "object" && params.error === undefined && params.message === undefined ? message : params;
++        return this.check(core._maxDecimals(value, options ?? message));
++      },
+       step(value, params) {
+         return this.check(checks.multipleOf(value, params));
+       },
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 962a04b..7969ef6 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -977,6 +977,28 @@ export function _multipleOf(
+   });
+ }
+ 
++export type $ZodCheckMaxDecimalsParams = string | { error?: string | undefined; message?: string | undefined };
++
++// @__NO_SIDE_EFFECTS__
++export function _maxDecimals(maximum: number, params?: $ZodCheckMaxDecimalsParams): checks.$ZodCheck<number> {
++  if (!Number.isInteger(maximum) || maximum < 0) throw new Error("Invalid decimal limit");
++  return new schemas.$ZodCustom({
++    type: "custom",
++    check: "custom",
++    ...util.normalizeParams(typeof params === "string" ? { error: params } : params),
++    params: { maxDecimals: maximum },
++    fn: (value: unknown) => {
++      if (Number.isInteger(value)) return true;
++      const text = String(value);
++      const exponentIndex = text.indexOf("e");
++      const pointIndex = text.indexOf(".");
++      const fractionLength = pointIndex < 0 ? 0 : (exponentIndex < 0 ? text.length : exponentIndex) - pointIndex - 1;
++      const exponent = exponentIndex < 0 ? 0 : Number(text.slice(exponentIndex + 1));
++      return fractionLength - exponent <= maximum;
++    },
++  }) as checks.$ZodCheck<number>;
++}
++
+ export type $ZodCheckMaxSizeParams = CheckParams<checks.$ZodCheckMaxSize, "maximum" | "when">;
+ // @__NO_SIDE_EFFECTS__
+ export function _maxSize(
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index a0353f7..789e895 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -10,6 +10,7 @@ export {
+   _nonpositive as nonpositive,
+   _nonnegative as nonnegative,
+   _multipleOf as multipleOf,
++  _maxDecimals as maxDecimals,
+   _maxSize as maxSize,
+   _minSize as minSize,
+   _size as size,

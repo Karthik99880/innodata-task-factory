@@ -1,0 +1,82 @@
+diff --git a/packages/zod/src/v4/classic/checks.ts b/packages/zod/src/v4/classic/checks.ts
+index fdc7c6b..4f095bc 100644
+--- a/packages/zod/src/v4/classic/checks.ts
++++ b/packages/zod/src/v4/classic/checks.ts
+@@ -24,6 +24,7 @@ export {
+   _properties as properties,
+   _mime as mime,
+   _overwrite as overwrite,
++  _clamp as clamp,
+   _normalize as normalize,
+   _trim as trim,
+   _toLowerCase as toLowerCase,
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..f07767f 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1117,6 +1117,7 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   /** Identical to .max() */
+   lte(value: number, params?: string | core.$ZodCheckLessThanParams): this;
+   max(value: number, params?: string | core.$ZodCheckLessThanParams): this;
++  clamp(min: number, max: number): this;
+   /** Consider `z.int()` instead. This API is considered *legacy*; it will never be removed but a better alternative exists. */
+   int(params?: string | core.$ZodCheckNumberFormatParams): this;
+   /** @deprecated This is now identical to `.int()`. Only numbers in the safe integer range are accepted. */
+@@ -1188,6 +1189,9 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+       max(value, params) {
+         return this.check(checks.lte(value, params));
+       },
++      clamp(min, max) {
++        return this.check(checks.clamp(min, max));
++      },
+       int(params) {
+         return this.check(int(params));
+       },
+@@ -1287,6 +1291,7 @@ export interface _ZodBigInt<T extends core.$ZodBigIntInternals = core.$ZodBigInt
+   /** Alias of `.lte()` */
+   lte(value: bigint, params?: string | core.$ZodCheckLessThanParams): this;
+   max(value: bigint, params?: string | core.$ZodCheckLessThanParams): this;
++  clamp(min: bigint, max: bigint): this;
+   lt(value: bigint, params?: string | core.$ZodCheckLessThanParams): this;
+   positive(params?: string | core.$ZodCheckGreaterThanParams): this;
+   negative(params?: string | core.$ZodCheckLessThanParams): this;
+@@ -1332,6 +1337,9 @@ export const ZodBigInt: core.$constructor<ZodBigInt> = /*@__PURE__*/ core.$const
+       max(value, params) {
+         return this.check(checks.lte(value, params));
+       },
++      clamp(min, max) {
++        return this.check(checks.clamp(min, max));
++      },
+       positive(params) {
+         return this.check(checks.gt(BigInt(0), params));
+       },
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 962a04b..d02ae84 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1169,6 +1169,13 @@ export function _overwrite<T>(tx: (input: T) => T): checks.$ZodCheckOverwrite<T>
+     tx,
+   }) as checks.$ZodCheckOverwrite<T>;
+ }
++
++export function _clamp(min: number, max: number): checks.$ZodCheckOverwrite<number>;
++export function _clamp(min: bigint, max: bigint): checks.$ZodCheckOverwrite<bigint>;
++export function _clamp(min: number | bigint, max: number | bigint): checks.$ZodCheckOverwrite<any> {
++  if (min > max) throw new Error("Minimum must be less than or equal to maximum");
++  return _overwrite((input: number | bigint) => (input < min ? min : input > max ? max : input));
++}
+ // normalize
+ // @__NO_SIDE_EFFECTS__
+ export function _normalize(form?: "NFC" | "NFD" | "NFKC" | "NFKD" | (string & {})): checks.$ZodCheckOverwrite<string> {
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index a0353f7..3848025 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -26,6 +26,7 @@ export {
+   _properties as properties,
+   _mime as mime,
+   _overwrite as overwrite,
++  _clamp as clamp,
+   _normalize as normalize,
+   _trim as trim,
+   _toLowerCase as toLowerCase,
