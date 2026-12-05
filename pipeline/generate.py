@@ -90,14 +90,15 @@ in your final message instead of editing it.
 """
 
 
-REPAIR_PROMPT = """Your implementation of the feature below passes its own tests but breaks existing zod tests. Fix the
-source under packages/zod/src and packages/mini/src so they pass again while the feature tests keep passing. Do not
-edit any test file. Vitest cannot run inside this sandbox, so the failures and their output are given below.
+REPAIR_PROMPT = """Your implementation of the feature below has the problems listed. Fix the source under
+packages/zod/src and packages/mini/src so the feature tests and every existing zod test pass with no type errors
+(vitest typechecks the whole project, and any unhandled error fails the run). Do not edit any test file. Vitest cannot
+run inside this sandbox, so the problems and their output are given below.
 
 Feature:
 {instruction}
 
-Newly failing tests:
+Problems:
 {failures}
 
 Vitest output (truncated):
@@ -127,17 +128,28 @@ def reset(repo: Path) -> None:
     sh("git checkout -q -- . && git clean -fdq", repo)
 
 
-def vitest(repo: Path, tests: dict) -> tuple[int, str]:
-    r = sh(f"{VITEST} run {PROJECTS} {' '.join(tests)}", repo)
-    return r.returncode, "\n".join(ln.strip() for ln in r.stdout.splitlines() if re.match(r"\s*(Test Files|Tests) ", ln))
+def run_vitest(repo: Path, args: str) -> tuple[int, str]:
+    r = sh(f"{VITEST} run {PROJECTS} {args}", repo)
+    return r.returncode, re.sub(r"\x1b\[[0-9;]*m", "", r.stdout + r.stderr)
+
+
+def excerpt(out: str) -> str:
+    starts = [i for i in (out.find("Unhandled Errors"), out.find("Failed Tests")) if i >= 0]
+    return out[min(starts):][:12000] if starts else out[-4000:]
+
+
+def vitest(repo: Path, tests: dict) -> tuple[int, str, str]:
+    rc, out = run_vitest(repo, " ".join(tests))
+    return rc, "\n".join(ln.strip() for ln in out.splitlines() if re.match(r"\s*(Test Files|Tests) ", ln)), out
 
 
 def regressions(repo: Path, baseline: set) -> tuple[list, str]:
     sh(REBUILD, repo)
-    r = sh(f"{VITEST} run {PROJECTS} --project @zod/treeshaking", repo)
-    out = r.stdout + r.stderr
+    _, out = run_vitest(repo, "--project @zod/treeshaking")
     fails = sorted({ln[7:].strip() for ln in out.splitlines() if ln.startswith(" FAIL  ")} - baseline)
-    return fails, out[out.find("Failed Tests"):][:12000] if fails else ""
+    if "Unhandled Errors" in out:
+        fails += [f"unhandled {m}" for m in re.findall(r"^(\w*Error: .+)$", out[out.find("Unhandled Errors"):], re.M)][:20]
+    return fails, excerpt(out) if fails else ""
 
 
 def diff(repo: Path) -> str:
@@ -186,7 +198,7 @@ def build(feat: dict, repo: Path, out: Path, baseline: str) -> dict:
     tests = {f"packages/zod/src/v4/classic/tests/{fid}.test.ts": spec["classic_test"],
              f"packages/zod/src/v4/mini/tests/{fid}.test.ts": spec["mini_test"]}
     write(tests, repo)
-    report["base_rc"], report["base"] = vitest(repo, tests)
+    report["base_rc"], report["base"], _ = vitest(repo, tests)
     if report["base_rc"] == 0:
         report["status"] = "tests pass without the feature"
         return report
@@ -200,20 +212,23 @@ def build(feat: dict, repo: Path, out: Path, baseline: str) -> dict:
                               timeout=5400)
     for attempt in range(3):
         write(tests, repo)
-        report["after_rc"], report["after"] = vitest(repo, tests)
+        report["after_rc"], report["after"], out = vitest(repo, tests)
         patch = diff(repo)
         saved.write_text(patch, encoding="utf-8", newline="\n")
-        if report["after_rc"] or not patch:
-            report["status"] = "feature tests fail after the agent's solution"
+        if not patch:
+            report["status"] = "the agent changed no source"
             return report
-        report["regressions"], output = regressions(repo, set(baseline.splitlines()))
-        if not report["regressions"] or attempt == 2:
+        if report["after_rc"]:
+            report["problems"], output = ["feature tests: " + report["after"].replace("\n", "; ")], excerpt(out)
+        else:
+            report["problems"], output = regressions(repo, set(baseline.splitlines()))
+        if not report["problems"] or attempt == 2:
             break
         report[f"repair{attempt + 1}"] = ask(REPAIR_PROMPT.format(
-            instruction=spec["instruction"], failures="\n".join(report["regressions"]), output=output),
+            instruction=spec["instruction"], failures="\n".join(report["problems"]), output=output),
             cwd=str(repo), tools="Read,Edit,Write,Glob,Grep,Bash", timeout=3600)
-    if report["regressions"]:
-        report["status"] = "breaks existing tests: " + "; ".join(report["regressions"])[:600]
+    if report["problems"]:
+        report["status"] = "unresolved: " + "; ".join(report["problems"])[:600]
         return report
     report["status"], report["task"] = "packaged", str(package(feat, spec, tests, patch).relative_to(ROOT))
     return report
