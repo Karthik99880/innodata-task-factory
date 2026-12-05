@@ -14,7 +14,7 @@ def ask(prompt: str, *, model: str = "sonnet", schema: dict | None = None, cwd: 
     proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", cwd=cwd, timeout=timeout)
     if proc.returncode != 0:
-        raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-2000:]}")
+        raise RuntimeError(f"claude exited {proc.returncode}: {(proc.stderr + proc.stdout)[-2000:]}")
     out = json.loads(proc.stdout)
     if out.get("is_error"):
         raise RuntimeError(f"claude error: {out.get('result')}")

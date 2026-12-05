@@ -188,6 +188,8 @@ def generate(work: Path) -> None:
         reset(repo)
         try:
             report = build(feat, repo, out, baseline)
+        except Exception as e:
+            report = {"id": feat["id"], "status": f"error: {e}"[:3000]}
         finally:
             reset(repo)
         (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
